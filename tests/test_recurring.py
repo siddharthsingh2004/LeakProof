@@ -65,3 +65,9 @@ def test_two_charges_are_low_confidence_only_when_monthly_and_identical():
         con.execute("INSERT INTO transactions VALUES (?,?,?,?,?,?,?)", [i, d, m, a, "spend", a, "card"])
     got = {r["merchant"]: r for r in find_recurring(con)["recurring"]}
     assert set(got) == {"Gym"} and got["Gym"]["confidence"].startswith("low")
+
+
+def test_tool_gives_the_bills_total_so_the_model_never_adds(out):
+    rows, _ = normalize([(p.name, p.read_bytes().decode()) for p in (DATA / "synthetic_checking.csv", DATA / "synthetic_card.csv")])
+    res = find_recurring(load_duckdb(rows))
+    assert res["total_monthly_active_bills"] == round(sum(r["monthly_cost"] for r in res["recurring"] if r["type"] == "bill" and r["still_active"]), 2)

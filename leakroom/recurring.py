@@ -114,7 +114,10 @@ def find_recurring(con, min_occurrences: int = 2) -> dict:
         "as_of": as_of.isoformat() if as_of else None,
         "recurring": found,
         "total_monthly_active": round(sum(r["monthly_cost"] for r in active), 2),
+        "total_monthly_active_bills": round(sum(r["monthly_cost"] for r in active if r["type"] == "bill"), 2),
         "total_monthly_active_subscriptions": round(sum(r["monthly_cost"] for r in active if r["type"] == "subscription"), 2),
+        "total_annual_active_subscriptions": round(sum(r["annual_cost"] for r in active if r["type"] == "subscription"), 2),
+        "total_annual_active_bills": round(sum(r["annual_cost"] for r in active if r["type"] == "bill"), 2),
         "notes": ["A charge pattern is not proof of use. Whether a subscription is forgotten is the user's call.",
                   "Needs 2+ charges (3+ for high confidence), so an annual charge in a short export cannot be detected as recurring."],
     }

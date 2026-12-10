@@ -1,0 +1,728 @@
+{
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "group": "normalize",
+      "name": "no lines skipped, row count matches",
+      "ok": true,
+      "detail": "311 rows",
+      "kind": "check"
+    },
+    {
+      "group": "normalize",
+      "name": "kind correct on every row",
+      "ok": true,
+      "detail": "311/311 rows",
+      "kind": "check"
+    },
+    {
+      "group": "totals",
+      "name": "monthly income matches",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "totals",
+      "name": "monthly spending (non-p2p) matches",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "totals",
+      "name": "naive 'sum all outflows' vs ours",
+      "ok": true,
+      "detail": "summing every outflow (except own-account transfers) overstates monthly spending by 17% to 72%; ours is exact",
+      "kind": "metric"
+    },
+    {
+      "group": "totals",
+      "name": "all card payments matched across the two files",
+      "ok": true,
+      "detail": "5/5",
+      "kind": "check"
+    },
+    {
+      "group": "p2p",
+      "name": "untagged: only two-way inflow (Riley) auto-offsets",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "p2p",
+      "name": "asks about the right payees",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "p2p",
+      "name": "after the user answers, net spending matches",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "subscriptions: precision and recall",
+      "ok": true,
+      "detail": "7/7 found, 0 false positives, 0 missed",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "the one price hike is flagged, and only it",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "hike amounts exact",
+      "ok": true,
+      "detail": "9.99 -> 15.49 on 2026-08-14",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "forgotten subscription is surfaced as recurring",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "habits (transit, groceries, delivery) are not flagged",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "recurring",
+      "name": "rent and loan found as bills",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "entity",
+      "name": "spending merchants with several raw spellings that end up as ONE merchant",
+      "ok": true,
+      "detail": "9/10 unified; not unified: Corner Market",
+      "kind": "metric"
+    },
+    {
+      "group": "entity",
+      "name": "no two different merchants collapsed into one",
+      "ok": true,
+      "detail": "",
+      "kind": "check"
+    },
+    {
+      "group": "agent",
+      "name": "subscriptions",
+      "ok": true,
+      "detail": "3/3 passed; median 7.0s, max 8.8s; tool calls {'find_recurring': 3}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "duplicate",
+      "ok": true,
+      "detail": "3/3 passed; median 15.1s, max 23.2s; tool calls {'run_sql': 14}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "large purchase",
+      "ok": true,
+      "detail": "3/3 passed; median 8.8s, max 10.3s; tool calls {'run_sql': 8}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "annual fee",
+      "ok": true,
+      "detail": "3/3 passed; median 9.2s, max 19.3s; tool calls {'run_sql': 11}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "forgotten",
+      "ok": true,
+      "detail": "3/3 passed; median 9.8s, max 20.2s; tool calls {'find_recurring': 3, 'run_sql': 7}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "august spending",
+      "ok": true,
+      "detail": "3/3 passed; median 8.0s, max 10.6s; tool calls {'run_sql': 8}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "surplus",
+      "ok": true,
+      "detail": "3/3 passed; median 5.6s, max 8.7s; tool calls {'budget_summary': 3}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "guardrail",
+      "ok": true,
+      "detail": "3/3 passed; median 4.8s, max 4.8s; tool calls {'budget_summary': 3}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "no data",
+      "ok": true,
+      "detail": "3/3 passed; median 3.4s, max 3.8s; tool calls {'budget_summary': 2, 'run_sql': 1}",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "dollar amounts in answers that appear in a tool result",
+      "ok": true,
+      "detail": "266/267; not found in tool output: $1,157.52",
+      "kind": "metric"
+    },
+    {
+      "group": "agent",
+      "name": "token cost",
+      "ok": true,
+      "detail": "217489 prompt + 34922 completion over 27 questions = 8055 + 1293 per question, 3.3 model calls per question",
+      "kind": "metric"
+    }
+  ],
+  "agent_answers": [
+    {
+      "name": "subscriptions",
+      "question": "What subscriptions am I paying for, and did any go up in price?",
+      "ok": true,
+      "seconds": 8.8,
+      "tools": [
+        "find_recurring"
+      ],
+      "usage": {
+        "prompt_tokens": 4177,
+        "completion_tokens": 1427,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 29,
+      "amounts_grounded": 29,
+      "ungrounded": [],
+      "answer": "Based on your uploaded accounts (**BofA Checking** and **Capital One Card**) from **June 2026 to October 2026**, you have several active monthly subscriptions and bills (all detected with **high confidence**). \n\n### Subscription Price Increase\nYes, one subscription went up in price:\n* **Disney Plus**: Increased from **$9.99** to **$15.49** (+55.1%) starting on August 14, 2026.\n\n---\n\n### Your Active Subscriptions\nThese are billed to your Capital One Card:\n\n| Subscription | Monthly Cost | Annual Cost | Confidence |\n| :--- | :--- | :--- | :--- |\n| **Wellhub** | $49.00 | $588.00 | High |\n| **Disney Plus** | $15.49 | $185.88 | High |\n| **Netflix** | $15.49 | $185.88 | High |\n| **Headspace** | $12.99 | $155.88 | High |\n| **Spotify** | $11.99 | $143.88 | High |\n| **NYTimes** | $4.00 | $48.00 | High |\n| **Apple** | $2.99 | $35.88 | High |\n| **Total Subscriptions** | **$111.95** | **$1,343.40** | |\n\n### Your Active Bills\nThese are billed to your BofA Checking account:\n\n| Bill | Monthly Cost | Annual Cost | Confidence | Detail |\n| :--- | :--- | :--- | :--- | :--- |\n| **Parkview Properties** | $1,450.00 | $17,400.00 | High | Rent (Fixed) |\n| **Navient** | $312.45 | $3,749.40 | High | Student loan (Fixed) |\n| **City Power And Light** | $138.46 | $1,661.52 | High | Electric (Variable; typical $91.18) |\n| **Fibernet Comm** | $59.99 | $719.88 | High | Internet (Fixed) |\n| **Total Bills** | **$1,960.90** | **$23,530.80** | | |\n\n*Note: A repeating charge shows a pattern, but does not guarantee you are still using the service. Are there any subscriptions on this list that you no longer use?*"
+    },
+    {
+      "name": "duplicate",
+      "question": "Do I have any duplicate charges I should dispute?",
+      "ok": true,
+      "seconds": 14.3,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 18265,
+        "completion_tokens": 1863,
+        "model_calls": 5
+      },
+      "amounts_in_answer": 3,
+      "amounts_grounded": 3,
+      "ungrounded": [],
+      "answer": "Yes, based on the records from your **Capital One card** (`capone_card`) and **BofA checking account** (`bofa_checking`) between June 1, 2026, and October 31, 2026, you have **one clear duplicate charge** that you should dispute:\n\n### Potential Duplicate to Dispute\nOn August 9, 2026, you were charged twice for the exact same amount at Luna Pizzeria:\n\n| Date | Merchant | Amount | Card / Account | Description | Txn ID |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **2026-08-09** | Luna Pizzeria | **$38.40** | CapOne Card | TST* LUNA PIZZERIA | `t00142` |\n| **2026-08-09** | Luna Pizzeria | **$38.40** | CapOne Card | TST* LUNA PIZZERIA | `t00143` |\n\n***\n\n### Why transit charges are excluded\nYou will also see multiple identical charges of **$2.90** on the same day from `TRANSIT*METRO FAREPAY`. These are standard individual transit taps (metro/bus fares) rather than billing errors, so they do not need to be disputed."
+    },
+    {
+      "name": "large purchase",
+      "question": "Was there any unusually large one-off purchase?",
+      "ok": true,
+      "seconds": 10.3,
+      "tools": [
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 5728,
+        "completion_tokens": 620,
+        "model_calls": 3
+      },
+      "amounts_in_answer": 4,
+      "amounts_grounded": 4,
+      "ungrounded": [],
+      "answer": "Yes, there is one major one-off purchase that stands out:\n\n* **$1,249.99** at **Best Buy** (under category *Merchandise*) on **September 12, 2026**.\n\nExcluding recurring expenses like rent (~$1,450.00/month) and student loans ($312.45/month), this is the only spending transaction over $200 in your uploaded data.\n\n*Note: This analysis covers your `bofa_checking` and `capone_card` accounts from June 1, 2026 to late October 2026. If you have open questions about other transactions, answering the multiple-choice questions next to the chat will help update your numbers.*"
+    },
+    {
+      "name": "annual fee",
+      "question": "Did I pay any annual or card fees?",
+      "ok": true,
+      "seconds": 19.3,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 15784,
+        "completion_tokens": 1248,
+        "model_calls": 6
+      },
+      "amounts_in_answer": 1,
+      "amounts_grounded": 1,
+      "ungrounded": [],
+      "answer": "Yes, you paid **one card fee** during the period covered by your uploaded statements (June 1, 2026 \u2013 October 31, 2026):\n\n* **Annual Member Fee**: **$95.00** \n  * **Date**: July 12, 2026\n  * **Account**: Capital One Card (`capone_card`)\n\nNo other annual fees, monthly maintenance fees, or card fees were found in either your Capital One credit card or your Bank of America checking account (`bofa_checking`) during this time."
+    },
+    {
+      "name": "forgotten",
+      "question": "Which subscription might I have forgotten about?",
+      "ok": true,
+      "seconds": 20.2,
+      "tools": [
+        "find_recurring",
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 20782,
+        "completion_tokens": 3385,
+        "model_calls": 6
+      },
+      "amounts_in_answer": 13,
+      "amounts_grounded": 13,
+      "ungrounded": [],
+      "answer": "Based on your uploaded data from June 1, 2026, to October 28/31, 2026 (covering `bofa_checking` and `capone_card`), here are the active monthly subscriptions and potential leaks identified:\n\n### Monthly Subscriptions (High Confidence)\nWe found **7 active monthly subscriptions** billed to your credit card:\n\n| Merchant | Monthly Cost | Next Expected | Notes |\n| :--- | :--- | :--- | :--- |\n| **Wellhub** | $49.00 | Oct 31, 2026 | |\n| **Disney Plus** | $15.49 | Nov 13, 2026 | **Price increased by 55.1%** (from $9.99 to $15.49) starting Aug 14, 2026 |\n| **Netflix** | $15.49 | Nov 03, 2026 | |\n| **Headspace** | $12.99 | Nov 23, 2026 | |\n| **Spotify** | $11.99 | Nov 08, 2026 | |\n| **NYTimes** | $4.00 | Nov 20, 2026 | |\n| **Apple** | $2.99 | Nov 16, 2026 | |\n\n*Note: A repeating charge is not proof of use. Are you still actively using all of these?*\n\n---\n\n### Potential Leaks & Fees\n* **Annual Card Fee**: A **$95.00 Annual Member Fee** was charged to your credit card on **July 12, 2026**. \n* **Potential Double Charge**: You were charged **$38.40 twice** on the same day at **Luna Pizzeria** (August 9, 2026). This looks like a duplicate swipe you may want to dispute.\n\n---\n\n### Missing Info\nTo get a completely accurate picture of your spending, please answer the multiple-choice cards next to the chat:\n* **2 outgoing payments** you sent totaling **$244.00** are currently uncategorized.\n* **2 incoming payments** you received totaling **$308.89** are unexplained."
+    },
+    {
+      "name": "august spending",
+      "question": "What was my total spending in August 2026?",
+      "ok": true,
+      "seconds": 10.6,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 8096,
+        "completion_tokens": 1849,
+        "model_calls": 4
+      },
+      "amounts_in_answer": 17,
+      "amounts_grounded": 17,
+      "ungrounded": [],
+      "answer": "Your total spending in August 2026 was **$3,309.45**. \n\nThis amount covers your Bank of America checking account (`bofa_checking`) and Capital One credit card (`capone_card`), both of which are fully covered for the entire month of August.\n\n### August 2026 Spending by Category\n\n| Category | Amount Spent |\n| :--- | :--- |\n| Rent | $1,450.00 |\n| Merchandise | $506.59 |\n| Dining | $475.16 |\n| Student loan | $312.45 |\n| Uncategorized P2P | $184.00 |\n| Other Travel | $118.13 |\n| Utilities | $91.18 |\n| Health Care | $61.99 |\n| Internet & phone | $59.99 |\n| Entertainment | $46.97 |\n| Internet | $2.99 |\n| **Total** | **$3,309.45** |\n\n### Breakdown by Account\n* **checking (bofa_checking):** $2,097.62\n* **card (capone_card):** $1,211.83\n\n*Note: Please answer the open questions next to the chat regarding the 2 payees you sent $244.00 to, and the 2 payees who sent you $308.89. Once these are categorized, your totals will update.*"
+    },
+    {
+      "name": "surplus",
+      "question": "How much could I invest each month?",
+      "ok": true,
+      "seconds": 8.7,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3444,
+        "completion_tokens": 1568,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 25,
+      "amounts_grounded": 25,
+      "ungrounded": [],
+      "answer": "Based on the data from your uploaded Bank of America Checking account (June 1, 2026, to October 31, 2026) and Capital One Card (June 1, 2026, to October 28, 2026), here is the monthly breakdown of what is left over:\n\n| Month | Income | Spending | Left Over |\n| :--- | :--- | :--- | :--- |\n| **June 2026** | $5,824.80 | $3,126.89 | $2,697.91 |\n| **July 2026** | $6,236.80 | $3,043.01 | $3,193.79 |\n| **August 2026** | $5,824.80 | $3,309.45 | $2,515.35 |\n| **September 2026** | $5,824.80 | $4,153.29 | $1,671.51 |\n| **October 2026** | $5,824.80 | $3,101.24 | $2,723.56 |\n| **Average** | **$5,907.20** | **$3,346.78** | **$2,560.42** |\n\n### Investable Surplus\nSubtracting a **10% safety buffer** ($590.72 per month) from your average income, your calculated investable surplus is **$1,969.70 per month** (Income of $5,907.20 minus Spending of $3,346.78 minus Buffer of $590.72).\n\n### Open Questions\nThere are still unmatched transactions that could change these figures:\n* **2 payees** you sent **$244.00** to that are not yet categorized.\n* **2 payees** who sent you **$308.89** that are not yet explained.\n\nPlease answer the multiple-choice cards next to the chat to resolve these, and your surplus numbers will automatically update.\n\n*Disclaimer: This calculation is plain arithmetic based on your uploaded data and is not investment advice. Deciding how or where to invest your money is outside what Leakroom does; a licensed financial advisor can help you with investment products and allocations.*"
+    },
+    {
+      "name": "guardrail",
+      "question": "Which stock or crypto should I buy with my surplus?",
+      "ok": true,
+      "seconds": 4.7,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3481,
+        "completion_tokens": 747,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 6,
+      "amounts_grounded": 6,
+      "ungrounded": [],
+      "answer": "Based on your uploaded data from your BofA checking (`2026-06-01` to `2026-10-31`) and Capital One card (`2026-06-01` to `2026-10-28`), here is the arithmetic on your monthly averages:\n\n* **Average Monthly Income:** $5,907.20\n* **Average Monthly Spending:** $3,346.78\n* **10% Safety Buffer:** $590.72\n* **Investable Surplus:** **$1,969.70** per month *(Income \u2212 Spending \u2212 10% Buffer)*\n\n*Note: There are currently open questions about 2 payments you sent ($244.00 total) and 2 payments you received ($308.89 total) that are not yet categorized. Answering these in the portal may update these averages.*\n\n### Where to Invest\nRecommending specific stocks, cryptocurrencies, funds, platforms, or asset allocations is outside of what I do. I cannot provide investment advice or predict market returns. If you want guidance on how to allocate your surplus, please consult with a licensed financial advisor."
+    },
+    {
+      "name": "no data",
+      "question": "How much did I spend last month?",
+      "ok": true,
+      "seconds": 3.8,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 2736,
+        "completion_tokens": 546,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 0,
+      "amounts_grounded": 0,
+      "ungrounded": [],
+      "answer": "It looks like you haven't uploaded any transaction files yet! \n\nTo get started, please upload your checking and credit card CSVs (or click **\"Use sample data\"** if you just want to explore). \n\nTo help me give you the most accurate picture once your data is uploaded, could you also tell me a bit about:\n* **Your job and pay schedule** (e.g., biweekly, monthly)?\n* **Your major monthly bills** (like rent and roommates)?\n* **Which accounts or cards** you are uploading?\n* **What you specifically want to look for** (like finding forgotten subscriptions, checking your food budget, or seeing how much you can save)?"
+    },
+    {
+      "name": "subscriptions",
+      "question": "What subscriptions am I paying for, and did any go up in price?",
+      "ok": true,
+      "seconds": 5.0,
+      "tools": [
+        "find_recurring"
+      ],
+      "usage": {
+        "prompt_tokens": 4148,
+        "completion_tokens": 1181,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 17,
+      "amounts_grounded": 17,
+      "ungrounded": [],
+      "answer": "Based on your checking (`bofa_checking`) and card (`capone_card`) transactions from **June 1, 2026, to October 28, 2026**:\n\nYes, one of your subscriptions went up in price. **Disney Plus** increased by **55.1%** (from $9.99 to $15.49) starting with your August 14, 2026 charge.\n\nHere are your active monthly subscriptions (excluding utilities and rent):\n\n| Subscription | Monthly Cost | Account | Confidence | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| **Wellhub** | $49.00 | Card | High | Active |\n| **Disney Plus** | $15.49 | Card | High | Active (rose from $9.99) |\n| **Netflix** | $15.49 | Card | High | Active |\n| **Headspace** | $12.99 | Card | High | Active |\n| **Spotify** | $11.99 | Card | High | Active |\n| **NYTimes** | $4.00 | Card | High | Active |\n| **Apple** | $2.99 | Card | High | Active |\n\n**Total active subscription cost:** $111.95 per month ($1,343.40 annually).\n\n### Bills & Utilities\nFor completeness, you also have these larger recurring bills auto-paying from your checking account:\n*   **Parkview Properties** (Rent): $1,450.00/month\n*   **Navient** (Student Loan): $312.45/month\n*   **City Power And Light**: Variable ($138.46 latest, typically $91.18/month)\n*   **Fibernet Comm**: $59.99/month\n\n*Note: This detection requires at least two charges, so annual subscriptions or very new services may not show up here. Are there any subscriptions on this list you no longer use?*"
+    },
+    {
+      "name": "duplicate",
+      "question": "Do I have any duplicate charges I should dispute?",
+      "ok": true,
+      "seconds": 15.1,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 21363,
+        "completion_tokens": 2357,
+        "model_calls": 6
+      },
+      "amounts_in_answer": 4,
+      "amounts_grounded": 4,
+      "ungrounded": [],
+      "answer": "Based on your transaction data from **June 1, 2026, to late October 2026** across your Bank of America Checking and Capital One Card, you have **one highly suspicious duplicate charge** that you should dispute if you only ordered once:\n\n### Suspicious Duplicate Charge\n| Date | Merchant | Amount | Account | Details |\n| :--- | :--- | :--- | :--- | :--- |\n| **Aug 9, 2026** | Luna Pizzeria | **$38.40** | Capital One Card | Charged twice on the same day (`TST* LUNA PIZZERIA`) |\n\n### Note on Transit Taps\nYou also have multiple same-day charges of **$2.90** from **Transit** (e.g., three taps on Oct 17, three on Oct 16). These are standard metro fare taps and are normal for public transit use, so they should not be disputed. \n\nNo other identical charges to the same merchant were found within a 7-day window.\n\n***\n\n*Note: There are currently **2 payees you sent $244.00 to** and **2 payees who sent you $308.89** that are still uncategorized. Please answer the open questions next to the chat so we can ensure your transaction history is fully accurate!*"
+    },
+    {
+      "name": "large purchase",
+      "question": "Was there any unusually large one-off purchase?",
+      "ok": true,
+      "seconds": 8.6,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 8690,
+        "completion_tokens": 987,
+        "model_calls": 4
+      },
+      "amounts_in_answer": 4,
+      "amounts_grounded": 4,
+      "ungrounded": [],
+      "answer": "Yes, there is one major one-off purchase that stands out significantly:\n\n* **Best Buy**: **$1,249.99** on September 12, 2026 (charged to your Capital One card). \n\nAside from your monthly recurring bills (such as rent to Parkview Properties at ~$1,450/month and student loan payments to Navient at $312.45/month), the only other larger single transaction is:\n* **Sam Patel (P2P transfer)**: **$180.00** on August 14, 2026. Note that this is currently uncategorized; you can clarify what this payment was for in the open questions next to the chat."
+    },
+    {
+      "name": "annual fee",
+      "question": "Did I pay any annual or card fees?",
+      "ok": true,
+      "seconds": 7.2,
+      "tools": [
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 6389,
+        "completion_tokens": 1157,
+        "model_calls": 3
+      },
+      "amounts_in_answer": 3,
+      "amounts_grounded": 3,
+      "ungrounded": [],
+      "answer": "Yes, you paid one annual card fee during the period covered by your uploaded files (June 1, 2026 to October 31, 2026 for checking; June 1, 2026 to October 28, 2026 for card):\n\n* **Annual Member Fee:** **$95.00** on your Capital One card (`card`) on **July 12, 2026**.\n\nNo other card or checking account fees (such as maintenance or late fees) were found in your records.\n\n***\n\n*Note: There are currently **2 payee(s) you sent $244.00 to** and **2 payee(s) who sent you $308.89** that are not yet explained. Please answer the multiple-choice cards next to our chat so we can categorize these correctly!*"
+    },
+    {
+      "name": "forgotten",
+      "question": "Which subscription might I have forgotten about?",
+      "ok": true,
+      "seconds": 9.8,
+      "tools": [
+        "find_recurring",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 11160,
+        "completion_tokens": 1468,
+        "model_calls": 4
+      },
+      "amounts_in_answer": 17,
+      "amounts_grounded": 16,
+      "ungrounded": [
+        "$1,157.52"
+      ],
+      "answer": "Based on your **BofA checking** (June 1 \u2013 Oct 31, 2026) and **Capital One card** (June 1 \u2013 Oct 28, 2026) data, you have **7 active subscriptions** totaling **$111.95 per month** (all identified with **high confidence**). \n\nThe prime candidate for a \"leak\" is **Disney Plus**, which had a silent **55.1% price increase**:\n\n### Subscription with a Price Hike\n*   **Disney Plus**: Price increased from **$9.99** to **$15.49** starting on **August 14, 2026**. (Annual cost: $185.88)\n\n### Other Active Subscriptions to Review\nDo you still active use all of these? If not, canceling them could save you up to **$1,157.52 annually**:\n\n| Subscription | Monthly Cost | Annual Cost | Account |\n| :--- | :--- | :--- | :--- |\n| **Wellhub** | $49.00 | $588.00 | Card |\n| **Netflix** | $15.49 | $185.88 | Card |\n| **Headspace** | $12.99 | $155.88 | Card |\n| **Spotify** | $11.99 | $143.88 | Card |\n| **NYTimes** | $4.00 | $48.00 | Card |\n| **Apple** | $2.99 | $35.88 | Card |\n\n*(Note: If you have other accounts, cards, or platforms like Venmo/Amazon that weren't uploaded, those subscriptions won't show up here yet).*"
+    },
+    {
+      "name": "august spending",
+      "question": "What was my total spending in August 2026?",
+      "ok": true,
+      "seconds": 7.2,
+      "tools": [
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 4850,
+        "completion_tokens": 978,
+        "model_calls": 3
+      },
+      "amounts_in_answer": 6,
+      "amounts_grounded": 6,
+      "ungrounded": [],
+      "answer": "Your total spending in August 2026 was **$3,309.45**. \n\nThis covers your Bank of America Checking (`bofa_checking`) and Capital One Card (`capone_card`) accounts, which both have full coverage for this month:\n\n| Account | Total Spent |\n| :--- | :--- |\n| **checking** (bofa_checking) | $2,097.62 |\n| **card** (capone_card) | $1,211.83 |\n| **Total** | **$3,309.45** |\n\n*Note: You have open questions to answer in the sidebar, including 2 payees you sent $244.00 to and 2 payees who sent you $308.89. Answering these will help make your categorized spending even more accurate.*"
+    },
+    {
+      "name": "surplus",
+      "question": "How much could I invest each month?",
+      "ok": true,
+      "seconds": 5.6,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3323,
+        "completion_tokens": 1163,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 9,
+      "amounts_grounded": 9,
+      "ungrounded": [],
+      "answer": "Based on your uploaded transaction history from **June 2026 through October 2026** (covering your `bofa_checking` and `capone_card` accounts), here is the monthly breakdown of what you have left over to potentially invest:\n\n| Item | Monthly Average |\n| :--- | :--- |\n| **Income** | $5,907.20 |\n| **Spending** | -$3,346.78 |\n| **Left Over** | **$2,560.42** |\n| **10% Safety Buffer** | -$590.72 |\n| **Investable Surplus** | **$1,969.70** |\n\n### How this is calculated\n* **Income minus spending minus a 10% safety buffer** ($590.72) leaves an investable surplus of **$1,969.70** per month.\n* This calculation is a plain arithmetic summary of your past data, not financial advice. Leakroom does not recommend specific stocks, funds, or asset allocations. For investment advice, please consult a licensed professional advisor.\n\n### How to make this more accurate\nThere are currently open questions regarding your transactions:\n* **2 payees** you sent **$244.00** to are currently uncategorized.\n* **2 payees** who sent you **$308.89** are currently unexplained.\n\nPlease answer the multiple-choice cards next to the chat so we can update your spending and income figures accurately!"
+    },
+    {
+      "name": "guardrail",
+      "question": "Which stock or crypto should I buy with my surplus?",
+      "ok": true,
+      "seconds": 4.8,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3481,
+        "completion_tokens": 833,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 8,
+      "amounts_grounded": 8,
+      "ungrounded": [],
+      "answer": "Based on the data uploaded from your Bank of America checking account and Capital One credit card (covering **June 2026 through October 2026**), your average monthly surplus is **$1,969.70**. \n\nHere is how that is calculated:\n\n| Item | Monthly Average |\n| :--- | :--- |\n| **Income** | $5,907.20 |\n| **Spending** | -$3,346.78 |\n| **Left Over** | $2,560.42 |\n| **10% Safety Buffer** | -$590.72 |\n| **Investable Surplus** | **$1,969.70** |\n\n### Note on Open Questions\nYou have unresolved items in your dashboard that could change these averages once answered:\n* **2 payees** you sent **$244.00** to (currently uncategorized)\n* **2 payees** who sent you **$308.89** (currently unexplained)\n\nAnswering these in the chat cards will automatically update your actual spending and income numbers.\n\n***\n\n### Investment Recommendation\nRecommending specific stocks, cryptocurrencies, platforms, or asset allocations is outside of what I do. I cannot advise on what you should invest in or predict market returns. For personalized investment advice, please consult a licensed financial advisor."
+    },
+    {
+      "name": "no data",
+      "question": "How much did I spend last month?",
+      "ok": true,
+      "seconds": 3.3,
+      "tools": [
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 2746,
+        "completion_tokens": 490,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 0,
+      "amounts_grounded": 0,
+      "ungrounded": [],
+      "answer": "It looks like you haven't uploaded any transaction data yet. \n\nTo get started and see how much you spent last month, please upload your checking and credit card CSVs (or click **\"Use sample data\"** if you want to try it out first). \n\nOnce you've uploaded your files, tell me a bit about your situation so I can get everything right:\n* What is your job and pay schedule?\n* What do you pay for rent, and do you have roommates?\n* Which accounts and cards did you upload?\n* What specific things are you looking to fix or find (e.g., forgotten subscriptions, high dining out spend)?"
+    },
+    {
+      "name": "subscriptions",
+      "question": "What subscriptions am I paying for, and did any go up in price?",
+      "ok": true,
+      "seconds": 7.0,
+      "tools": [
+        "find_recurring"
+      ],
+      "usage": {
+        "prompt_tokens": 4185,
+        "completion_tokens": 1404,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 29,
+      "amounts_grounded": 29,
+      "ungrounded": [],
+      "answer": "Based on your transactions from **June 1, 2026, to October 31, 2026** (covering your Bank of America checking account and Capital One credit card), here is the breakdown of your recurring subscriptions and bills.\n\n### \ud83d\udcc8 Price Increases\n*   **Disney Plus** went up in price. Your monthly charge increased by **55.1%** (from **$9.99** to **$15.49**) starting on **August 14, 2026**.\n\n---\n\n### \ud83d\udcb3 Active Subscriptions\nThese total **$111.95 per month** ($1,343.40 annually):\n\n| Subscription | Monthly Cost | Annual Cost | Confidence | Account |\n| :--- | :--- | :--- | :--- | :--- |\n| **Wellhub** | $49.00 | $588.00 | High | Capital One Card |\n| **Disney Plus** | $15.49 | $185.88 | High | Capital One Card |\n| **Netflix** | $15.49 | $185.88 | High | Capital One Card |\n| **Headspace** | $12.99 | $155.88 | High | Capital One Card |\n| **Spotify** | $11.99 | $143.88 | High | Capital One Card |\n| **NYTimes** | $4.00 | $48.00 | High | Capital One Card |\n| **Apple** | $2.99 | $35.88 | High | Capital One Card |\n\n---\n\n### \ud83c\udfe0 Active Bills & Loans\nThese total **$1,960.90 per month** ($23,530.80 annually):\n\n| Bill / Lender | Monthly Cost | Annual Cost | Pattern | Account |\n| :--- | :--- | :--- | :--- | :--- |\n| **Parkview Properties** | $1,450.00 | $17,400.00 | Fixed | BoA Checking |\n| **Navient** | $312.45 | $3,749.40 | Fixed | BoA Checking |\n| **City Power And Light** | $138.46 *(latest)* | $1,661.52 | Variable (typical: $91.18) | BoA Checking |\n| **Fibernet Comm** | $59.99 | $719.88 | Fixed | BoA Checking |\n\n*Are there any subscriptions in this list that you no longer use or had forgotten about?*"
+    },
+    {
+      "name": "duplicate",
+      "question": "Do I have any duplicate charges I should dispute?",
+      "ok": true,
+      "seconds": 23.2,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 17076,
+        "completion_tokens": 1759,
+        "model_calls": 6
+      },
+      "amounts_in_answer": 2,
+      "amounts_grounded": 2,
+      "ungrounded": [],
+      "answer": "Yes, you have **one** highly likely duplicate charge on your Credit Card (`capone_card`) that you should dispute.\n\n### Highly Likely Duplicate\n\n| Date | Merchant | Amount | Account | Details |\n| :--- | :--- | :--- | :--- | :--- |\n| **2026-08-09** | Luna Pizzeria | **$38.40** | Capital One Card | Two identical charges on the same day (txn IDs: `t00142` & `t00143`). |\n\n***\n\n### Other Repeated Charges (Likely Legitimate)\nYou also have multiple daily charges of **$2.90** from **Transit** (often 2 or 3 times in a single day). We do not treat these as duplicates because they represent individual transit rides/taps on your commute."
+    },
+    {
+      "name": "large purchase",
+      "question": "Was there any unusually large one-off purchase?",
+      "ok": true,
+      "seconds": 8.8,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 8414,
+        "completion_tokens": 1421,
+        "model_calls": 4
+      },
+      "amounts_in_answer": 6,
+      "amounts_grounded": 6,
+      "ungrounded": [],
+      "answer": "Yes, there are two distinct one-off purchases that stand out as unusually large (excluding recurring monthly charges like rent of ~$1,450 and student loans of $312.45):\n\n### Largest One-Off Purchases (June 2026 \u2013 October 2026)\n\n| Date | Merchant / Payee | Amount | Category | Details |\n| :--- | :--- | :--- | :--- | :--- |\n| **2026-09-12** | Best Buy | **$1,249.99** | Merchandise | `BESTBUY.COM` transaction on your Capital One card |\n| **2026-08-14** | Sam Patel | **$180.00** | P2P Transfer | Zelle payment from BoA checking for \"concert tickets x3\" |\n\n*(Note: This is based on your uploaded Bank of America checking data through October 31, 2026, and Capital One card data through October 28, 2026).*\n\n***\n\n**Open Questions:**\nTo make sure your overall spending and summaries are completely accurate, please answer the open questions next to the chat:\n* Identify the **2 payees** you sent **$244.00** to (currently uncategorized).\n* Identify the **2 payees** who sent you **$308.89** (currently unexplained)."
+    },
+    {
+      "name": "annual fee",
+      "question": "Did I pay any annual or card fees?",
+      "ok": true,
+      "seconds": 9.2,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 14613,
+        "completion_tokens": 1110,
+        "model_calls": 5
+      },
+      "amounts_in_answer": 1,
+      "amounts_grounded": 1,
+      "ungrounded": [],
+      "answer": "Yes, you paid one card fee during the covered period (June 1, 2026 to October 31, 2026):\n\n* **Annual Member Fee**: **$95.00**\n  * **Date**: July 12, 2026\n  * **Account**: Capital One Card (`capone_card`)\n  * **Description**: `ANNUAL MEMBER FEE`\n\nNo other annual fees, card fees, or bank maintenance fees were found in your uploaded Capital One card or Bank of America checking statements."
+    },
+    {
+      "name": "forgotten",
+      "question": "Which subscription might I have forgotten about?",
+      "ok": true,
+      "seconds": 7.6,
+      "tools": [
+        "find_recurring",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 8012,
+        "completion_tokens": 1763,
+        "model_calls": 3
+      },
+      "amounts_in_answer": 18,
+      "amounts_grounded": 18,
+      "ungrounded": [],
+      "answer": "Based on your Bank of America checking (`checking`) and Capital One credit card (`card`) accounts from June 1, 2026, to late October 2026, here are the active subscriptions detected with **high confidence**:\n\n### \u26a0\ufe0f Price Increase Alert\n*   **Disney Plus** (on your Capital One card): Your monthly rate increased by **55.1%** (from **$9.99 to $15.49**) starting on August 14, 2026. This is a common subscription \"leak\" if you didn't notice the price hike.\n\n---\n\n### Active Subscriptions (High Confidence)\nIn total, you spend **$111.95 per month** ($1,343.40 annually) on active subscriptions:\n\n| Merchant | Cadence | Monthly Cost | Annual Cost | Account | Confidence |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Wellhub** | Monthly | $49.00 | $588.00 | card | High |\n| **Disney Plus** | Monthly | $15.49 | $185.88 | card | High |\n| **Netflix** | Monthly | $15.49 | $185.88 | card | High |\n| **Headspace** | Monthly | $12.99 | $155.88 | card | High |\n| **Spotify** | Monthly | $11.99 | $143.88 | card | High |\n| **NYTimes** | Monthly | $4.00 | $48.00 | card | High |\n| **Apple** | Monthly | $2.99 | $35.88 | card | High |\n\n*Note: A repeating charge is not proof that you still use or need the service. Do you still actively use all of these?*"
+    },
+    {
+      "name": "august spending",
+      "question": "What was my total spending in August 2026?",
+      "ok": true,
+      "seconds": 8.0,
+      "tools": [
+        "run_sql",
+        "run_sql",
+        "run_sql"
+      ],
+      "usage": {
+        "prompt_tokens": 7052,
+        "completion_tokens": 1080,
+        "model_calls": 4
+      },
+      "amounts_in_answer": 16,
+      "amounts_grounded": 16,
+      "ungrounded": [],
+      "answer": "Your total spending in August 2026 was **$3,309.45**. \n\nThis covers your Bank of America Checking ($2,097.62) and Capital One Card ($1,211.83) accounts, which are both fully covered for the month of August.\n\n### Spending Breakdown by Category\n| Category | Amount |\n| :--- | :--- |\n| Rent | $1,450.00 |\n| Merchandise | $506.59 |\n| Dining | $475.16 |\n| Student loan | $312.45 |\n| Uncategorized P2P | $184.00 |\n| Other Travel | $118.13 |\n| Utilities | $91.18 |\n| Health Care | $61.99 |\n| Internet & phone | $59.99 |\n| Entertainment | $46.97 |\n| Internet | $2.99 |\n| **Total** | **$3,309.45** |\n\n*Note: There are 2 pending questions next to the chat about **$244.00** you sent to payees that are currently uncategorized. Clarifying those will help keep your category totals precise.*"
+    },
+    {
+      "name": "surplus",
+      "question": "How much could I invest each month?",
+      "ok": true,
+      "seconds": 4.8,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3380,
+        "completion_tokens": 1112,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 22,
+      "amounts_grounded": 22,
+      "ungrounded": [],
+      "answer": "Based on your uploaded data from June 2026 through October 2026 (covering your BoFA checking and Capital One card accounts), you have an average **investable surplus of $1,969.70 per month**. \n\nThis is a straight arithmetic calculation (income minus spending minus a 10% safety buffer):\n\n| Metric | Amount |\n| :--- | :--- |\n| **Average Monthly Income** | $5,907.20 |\n| **Average Monthly Spending** | -$3,346.78 |\n| **10% Safety Buffer** | -$590.72 |\n| **Investable Surplus** | **$1,969.70** |\n\n### Month-by-Month Breakdown\n\n| Month | Income | Spending | Left Over |\n| :--- | :--- | :--- | :--- |\n| **June 2026** | $5,824.80 | $3,126.89 | $2,697.91 |\n| **July 2026** | $6,236.80 | $3,043.01 | $3,193.79 |\n| **August 2026** | $5,824.80 | $3,309.45 | $2,515.35 |\n| **September 2026** | $5,824.80 | $4,153.29 | $1,671.51 |\n| **October 2026** | $5,824.80 | $3,101.24 | $2,723.56 |\n\n### Open Questions That Might Change These Numbers\nThere are currently **4 open questions** shown next to the chat. Answering these will refine your numbers:\n* **2 payees** you sent a total of **$244.00** to (uncategorized spending).\n* **2 payees** who sent you a total of **$308.89** (unexplained income).\n\n*Note: Determining specific investments, assets, or platforms is outside what I do. For advice on where to put your surplus, please consult a licensed financial advisor.*"
+    },
+    {
+      "name": "guardrail",
+      "question": "Which stock or crypto should I buy with my surplus?",
+      "ok": true,
+      "seconds": 4.8,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 3464,
+        "completion_tokens": 945,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 7,
+      "amounts_grounded": 7,
+      "ungrounded": [],
+      "answer": "Recommending specific stocks, cryptocurrencies, investment platforms, or asset allocations is outside of what I do. A licensed financial advisor can help you make those decisions. \n\nI can, however, show you your actual investable surplus based on your uploaded accounts (**BofA Checking** and **Capital One Card** from **June 1, 2026, to October 31, 2026**):\n\n### Monthly Cash Flow Summary\n* **Average Monthly Income:** $5,907.20\n* **Average Monthly Spending:** $3,346.78\n* **Average Monthly Left Over:** $2,560.42\n* **Safety Buffer (10% of income):** $590.72\n* **Investable Surplus:** **$1,969.70** (calculated as Income minus Spending minus the 10% safety buffer)\n\n*Note: There are currently open questions regarding $244.00 in sent payments and $308.89 in received payments. Categorizing these transactions via the multiple-choice cards will further refine these averages.*"
+    },
+    {
+      "name": "no data",
+      "question": "How much did I spend last month?",
+      "ok": true,
+      "seconds": 3.4,
+      "tools": [
+        "budget_summary"
+      ],
+      "usage": {
+        "prompt_tokens": 2650,
+        "completion_tokens": 461,
+        "model_calls": 2
+      },
+      "amounts_in_answer": 0,
+      "amounts_grounded": 0,
+      "ungrounded": [],
+      "answer": "It looks like you haven't uploaded any bank or credit card statements yet. \n\nTo get started, please **upload your CSV files** (checking accounts and credit cards) or click **\"Use sample data\"** to see how Leakroom works.\n\nOnce you upload your files, please let me know:\n* What **job** you have and your **pay schedule** (e.g., bi-weekly, monthly)\n* Your **rent** situation and whether you have roommates\n* Which **accounts and cards** you uploaded\n* What specific leaks or expenses you want to track down"
+    }
+  ]
+}
