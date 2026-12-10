@@ -1,0 +1,20 @@
+# Virtual environment. uv recreates it from pyproject.toml + uv.lock.
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local secrets and config
+.env
+
+# macOS
+.DS_Store
+
+# Real financial data never goes in git. Only the synthetic files in data/ are committed.
+real/
+*.real.csv
+private/
+
+# Claude-drafted fact sheet; README.md and DESIGN.md must be written by hand
+README_NOTES.md

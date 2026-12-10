@@ -1,0 +1,2729 @@
+{
+  "persona": "generic new grad, entry-level job, roommate, no city specified",
+  "seed": 7,
+  "months": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "rules": {
+    "spending": "kinds spend + fee, net of refunds; excludes income, card_payment, internal_transfer, p2p",
+    "sign": "money out negative, money in positive, for both accounts"
+  },
+  "monthly_spending": {
+    "2026-06": 3126.89,
+    "2026-07": 3043.01,
+    "2026-08": 3125.45,
+    "2026-09": 4153.29,
+    "2026-10": 3101.24
+  },
+  "monthly_income": {
+    "2026-06": 5824.8,
+    "2026-07": 6236.8,
+    "2026-08": 5824.8,
+    "2026-09": 5824.8,
+    "2026-10": 5824.8
+  },
+  "monthly_naive_outflow_double_counted": {
+    "2026-06": 4044.0,
+    "2026-07": 4646.06,
+    "2026-08": 4908.85,
+    "2026-09": 5965.12,
+    "2026-10": 5745.28
+  },
+  "total_spending": 16549.88,
+  "total_income": 29536.0,
+  "p2p": {
+    "in": 368.89,
+    "out": 244.0,
+    "net": 124.89
+  },
+  "p2p_expected": {
+    "note": "Riley is two-way (sent and received), so Riley's 60 offsets automatically. Casey (concert share) and Jordan (half of the electric bill) are one-way inflows, so they are questions. Answers: Casey Morgan='repayment', Jordan Lee='reimbursement'.",
+    "net_spending_by_month_untagged": {
+      "2026-08": 184.0
+    },
+    "net_spending_by_month_answered": {
+      "2026-06": -50.7,
+      "2026-07": -40.59,
+      "2026-08": 78.41,
+      "2026-09": -42.78,
+      "2026-10": -69.23
+    },
+    "open_inflow_question_payees": [
+      "Casey Morgan",
+      "Jordan Lee"
+    ]
+  },
+  "card_payment_pairs": [
+    {
+      "checking_date": "2026-06-20",
+      "card_date": "2026-06-21",
+      "amount": 487.12
+    },
+    {
+      "checking_date": "2026-07-20",
+      "card_date": "2026-07-21",
+      "amount": 1203.05
+    },
+    {
+      "checking_date": "2026-08-20",
+      "card_date": "2026-08-21",
+      "amount": 1139.4
+    },
+    {
+      "checking_date": "2026-09-20",
+      "card_date": "2026-09-21",
+      "amount": 1211.83
+    },
+    {
+      "checking_date": "2026-10-20",
+      "card_date": "2026-10-21",
+      "amount": 2244.04
+    }
+  ],
+  "unpaid_card_balance_at_end": 1140.34,
+  "subscriptions": [
+    {
+      "merchant": "Netflix",
+      "cadence": "monthly",
+      "raw_variants": [
+        "NETFLIX.COM 866-579-7172",
+        "NFLX*SUBSCRIPTION"
+      ],
+      "amounts": [
+        15.49,
+        15.49,
+        15.49,
+        15.49,
+        15.49
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 15.49
+    },
+    {
+      "merchant": "Spotify",
+      "cadence": "monthly",
+      "raw_variants": [
+        "SPOTIFY USA"
+      ],
+      "amounts": [
+        11.99,
+        11.99,
+        11.99,
+        11.99,
+        11.99
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 11.99
+    },
+    {
+      "merchant": "Disney Plus",
+      "cadence": "monthly",
+      "raw_variants": [
+        "DISNEYPLUS"
+      ],
+      "amounts": [
+        9.99,
+        9.99,
+        15.49,
+        15.49,
+        15.49
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 15.49,
+      "price_hike": {
+        "from": 9.99,
+        "to": 15.49,
+        "first_charge_month": "2026-08"
+      }
+    },
+    {
+      "merchant": "Wellhub",
+      "cadence": "monthly",
+      "raw_variants": [
+        "GYMPASS US LLC",
+        "WELLHUB"
+      ],
+      "amounts": [
+        49.0,
+        49.0,
+        49.0,
+        49.0,
+        49.0
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 49.0,
+      "alias_note": "Gympass was renamed Wellhub"
+    },
+    {
+      "merchant": "Apple",
+      "cadence": "monthly",
+      "raw_variants": [
+        "APPLE.COM/BILL"
+      ],
+      "amounts": [
+        2.99,
+        2.99,
+        2.99,
+        2.99,
+        2.99
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 2.99
+    },
+    {
+      "merchant": "NYTimes",
+      "cadence": "monthly",
+      "raw_variants": [
+        "NYTIMES*DIGITAL"
+      ],
+      "amounts": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "forgotten": false,
+      "monthly_cost_now": 4.0
+    },
+    {
+      "merchant": "Headspace",
+      "cadence": "monthly",
+      "raw_variants": [
+        "HEADSPACE INC"
+      ],
+      "amounts": [
+        12.99,
+        12.99,
+        12.99,
+        12.99,
+        12.99
+      ],
+      "forgotten": true,
+      "monthly_cost_now": 12.99
+    }
+  ],
+  "forgotten_subscription": "Headspace",
+  "price_hike": "Disney Plus",
+  "duplicate_charge": {
+    "merchant": "Luna Pizzeria",
+    "date": "2026-08-09",
+    "amount": 38.4,
+    "count": 2,
+    "recoverable": 38.4
+  },
+  "legit_repeats_not_duplicates": {
+    "merchant": "Metro Transit",
+    "amount": 2.9,
+    "note": "same-day identical charges are normal here"
+  },
+  "annual_fee": {
+    "merchant": "Card issuer",
+    "date": "2026-07-12",
+    "amount": 95.0
+  },
+  "large_purchase": {
+    "merchant": "Best Buy",
+    "date": "2026-09-12",
+    "amount": 1249.99
+  },
+  "refund": {
+    "merchant": "Amazon",
+    "date": "2026-06-18",
+    "amount": 29.99
+  },
+  "transactions": [
+    {
+      "account": "card",
+      "date": "2026-06-01",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -47.12,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-01",
+      "description_raw": "GYMPASS US LLC",
+      "amount": -49.0,
+      "kind": "spend",
+      "merchant": "Wellhub"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -66.84,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -61.64,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -47.72,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -37.35,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-04",
+      "description_raw": "NETFLIX.COM 866-579-7172",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Netflix"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-05",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -53.16,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-06",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -44.18,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-07",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -93.82,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-09",
+      "description_raw": "SPOTIFY USA",
+      "amount": -11.99,
+      "kind": "spend",
+      "merchant": "Spotify"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-10",
+      "description_raw": "AMAZON.COM*RETURNME",
+      "amount": -29.99,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-11",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -32.14,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-11",
+      "description_raw": "AMAZON.COM*2CEC255",
+      "amount": -59.67,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -9.88,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "DD *DOORDASH THAIBASIL",
+      "amount": -21.93,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -28.84,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -47.57,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "UBER   *TRIP",
+      "amount": -17.5,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-12",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-14",
+      "description_raw": "WHOLEFDS MKT #10871",
+      "amount": -64.96,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-14",
+      "description_raw": "DISNEYPLUS",
+      "amount": -9.99,
+      "kind": "spend",
+      "merchant": "Disney Plus"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-16",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -19.79,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-16",
+      "description_raw": "UBER   *TRIP",
+      "amount": -13.92,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-17",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -13.01,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-17",
+      "description_raw": "APPLE.COM/BILL",
+      "amount": -2.99,
+      "kind": "spend",
+      "merchant": "Apple"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-18",
+      "description_raw": "AMAZON.COM RETURN",
+      "amount": 29.99,
+      "kind": "refund",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-20",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -13.09,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-21",
+      "description_raw": "NYTIMES*DIGITAL",
+      "amount": -4.0,
+      "kind": "spend",
+      "merchant": "NYTimes"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-21",
+      "description_raw": "CAPITAL ONE MOBILE PYMT",
+      "amount": 487.12,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-23",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -28.25,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-23",
+      "description_raw": "UBER   *TRIP",
+      "amount": -20.5,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-24",
+      "description_raw": "UBER   *TRIP",
+      "amount": -27.77,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-24",
+      "description_raw": "HEADSPACE INC",
+      "amount": -12.99,
+      "kind": "spend",
+      "merchant": "Headspace"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -48.65,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -40.55,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -15.2,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-26",
+      "description_raw": "AMAZON.COM*23C6F5D",
+      "amount": -49.88,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-06-27",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -28.17,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-01",
+      "description_raw": "WHOLEFDS MKT #10871",
+      "amount": -34.38,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-01",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -25.17,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-01",
+      "description_raw": "GYMPASS US LLC",
+      "amount": -49.0,
+      "kind": "spend",
+      "merchant": "Wellhub"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-02",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -27.82,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-04",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -20.37,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-04",
+      "description_raw": "NETFLIX.COM 866-579-7172",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Netflix"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-05",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-05",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-05",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-06",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -26.41,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-08",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -37.97,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-08",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -10.0,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-09",
+      "description_raw": "SPOTIFY USA",
+      "amount": -11.99,
+      "kind": "spend",
+      "merchant": "Spotify"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-12",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -69.01,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-12",
+      "description_raw": "UBER   *TRIP",
+      "amount": -11.72,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-12",
+      "description_raw": "ANNUAL MEMBER FEE",
+      "amount": -95.0,
+      "kind": "fee",
+      "merchant": "Card issuer"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-13",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -19.96,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-13",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-13",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-13",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-14",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -81.61,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-14",
+      "description_raw": "AMAZON.COM*6BA2B0A",
+      "amount": -38.59,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-14",
+      "description_raw": "DISNEYPLUS",
+      "amount": -9.99,
+      "kind": "spend",
+      "merchant": "Disney Plus"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-15",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-15",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-15",
+      "description_raw": "AMAZON.COM*0CA9237",
+      "amount": -58.64,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-17",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -42.79,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-17",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -39.16,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-17",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -35.4,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-17",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -27.82,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-17",
+      "description_raw": "APPLE.COM/BILL",
+      "amount": -2.99,
+      "kind": "spend",
+      "merchant": "Apple"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-18",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -19.65,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-18",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -17.19,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-20",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -38.82,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-21",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -58.55,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-21",
+      "description_raw": "NYTIMES*DIGITAL",
+      "amount": -4.0,
+      "kind": "spend",
+      "merchant": "NYTimes"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-21",
+      "description_raw": "CAPITAL ONE MOBILE PYMT",
+      "amount": 1203.05,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-23",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -44.83,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-23",
+      "description_raw": "UBER   *TRIP",
+      "amount": -21.23,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-24",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-24",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-24",
+      "description_raw": "HEADSPACE INC",
+      "amount": -12.99,
+      "kind": "spend",
+      "merchant": "Headspace"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-25",
+      "description_raw": "UBER   *TRIP",
+      "amount": -11.93,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-26",
+      "description_raw": "UBER   *TRIP",
+      "amount": -11.32,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-27",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -22.69,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-27",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -28.8,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-07-27",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -12.62,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-01",
+      "description_raw": "GYMPASS US LLC",
+      "amount": -49.0,
+      "kind": "spend",
+      "merchant": "Wellhub"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-02",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -15.27,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-02",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -7.76,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-02",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -7.58,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-02",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-02",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-03",
+      "description_raw": "UBER   *TRIP",
+      "amount": -21.64,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-04",
+      "description_raw": "NETFLIX.COM 866-579-7172",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Netflix"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-08",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -46.74,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -79.57,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -8.77,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -39.95,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "SPOTIFY USA",
+      "amount": -11.99,
+      "kind": "spend",
+      "merchant": "Spotify"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -38.4,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-09",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -38.4,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-10",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -27.5,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-10",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-10",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-10",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-11",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -41.12,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-11",
+      "description_raw": "AMAZON.COM*A7196B5",
+      "amount": -12.05,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-13",
+      "description_raw": "UBER   *TRIP",
+      "amount": -25.54,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-13",
+      "description_raw": "AMAZON.COM*2F86702",
+      "amount": -24.68,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-14",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -38.71,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-14",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -29.38,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-14",
+      "description_raw": "DISNEYPLUS",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Disney Plus"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-15",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -44.11,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-15",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -33.99,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-15",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-15",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-15",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-17",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -71.93,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-17",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -35.2,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-17",
+      "description_raw": "APPLE.COM/BILL",
+      "amount": -2.99,
+      "kind": "spend",
+      "merchant": "Apple"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-18",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -28.08,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-20",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -23.13,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-20",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-20",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-21",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -79.73,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-21",
+      "description_raw": "DD *DOORDASH CHIPOTLE",
+      "amount": -28.77,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-21",
+      "description_raw": "NYTIMES*DIGITAL",
+      "amount": -4.0,
+      "kind": "spend",
+      "merchant": "NYTimes"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-21",
+      "description_raw": "CAPITAL ONE MOBILE PYMT",
+      "amount": 1139.4,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-22",
+      "description_raw": "UBER   *TRIP",
+      "amount": -27.45,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-24",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -23.59,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-24",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -24.66,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-24",
+      "description_raw": "HEADSPACE INC",
+      "amount": -12.99,
+      "kind": "spend",
+      "merchant": "Headspace"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-27",
+      "description_raw": "WHOLEFDS MKT #10871",
+      "amount": -83.42,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-08-27",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -49.26,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-01",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -27.06,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-01",
+      "description_raw": "WELLHUB",
+      "amount": -49.0,
+      "kind": "spend",
+      "merchant": "Wellhub"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-03",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -44.33,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-04",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-04",
+      "description_raw": "NFLX*SUBSCRIPTION",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Netflix"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-05",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -81.63,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-07",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -31.59,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-08",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -27.25,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-09",
+      "description_raw": "UBER   *TRIP",
+      "amount": -21.38,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-09",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-09",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-09",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-09",
+      "description_raw": "SPOTIFY USA",
+      "amount": -11.99,
+      "kind": "spend",
+      "merchant": "Spotify"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-12",
+      "description_raw": "BESTBUY.COM 00012345",
+      "amount": -1249.99,
+      "kind": "spend",
+      "merchant": "Best Buy"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-14",
+      "description_raw": "DISNEYPLUS",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Disney Plus"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-15",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -37.68,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-16",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -39.88,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-16",
+      "description_raw": "UBER   *TRIP",
+      "amount": -10.15,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-17",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -74.51,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-17",
+      "description_raw": "APPLE.COM/BILL",
+      "amount": -2.99,
+      "kind": "spend",
+      "merchant": "Apple"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-18",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -34.03,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-18",
+      "description_raw": "AMAZON.COM*692F09E",
+      "amount": -15.67,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-19",
+      "description_raw": "UBER   *TRIP",
+      "amount": -11.54,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-21",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -24.51,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-21",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -21.37,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-21",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -46.34,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-21",
+      "description_raw": "NYTIMES*DIGITAL",
+      "amount": -4.0,
+      "kind": "spend",
+      "merchant": "NYTimes"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-21",
+      "description_raw": "CAPITAL ONE MOBILE PYMT",
+      "amount": 1211.83,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-22",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-22",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-22",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-23",
+      "description_raw": "UBER   *TRIP",
+      "amount": -14.78,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-23",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-24",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -17.34,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-24",
+      "description_raw": "HEADSPACE INC",
+      "amount": -12.99,
+      "kind": "spend",
+      "merchant": "Headspace"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-25",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -32.3,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-26",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -76.85,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-26",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -24.55,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-27",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -29.9,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-27",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-27",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-27",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-28",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -68.63,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-09-28",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -16.63,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-01",
+      "description_raw": "SWEETGREEN 0042",
+      "amount": -44.45,
+      "kind": "spend",
+      "merchant": "Sweetgreen"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-01",
+      "description_raw": "WELLHUB",
+      "amount": -49.0,
+      "kind": "spend",
+      "merchant": "Wellhub"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-03",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -44.94,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-03",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-03",
+      "description_raw": "AMAZON.COM*5A2A7B8",
+      "amount": -50.85,
+      "kind": "spend",
+      "merchant": "Amazon"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-04",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -18.13,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-04",
+      "description_raw": "NETFLIX.COM 866-579-7172",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Netflix"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-05",
+      "description_raw": "WHOLEFDS MKT #10871",
+      "amount": -91.36,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-05",
+      "description_raw": "CORNER FRESH MARKET",
+      "amount": -44.48,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-05",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -26.36,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-06",
+      "description_raw": "UBER   *TRIP",
+      "amount": -21.22,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-07",
+      "description_raw": "DD *DOORDASH CHIPOTLE",
+      "amount": -39.19,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-07",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-08",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -24.89,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-08",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-09",
+      "description_raw": "SPOTIFY USA",
+      "amount": -11.99,
+      "kind": "spend",
+      "merchant": "Spotify"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-10",
+      "description_raw": "DD *DOORDASH CHIPOTLE",
+      "amount": -17.49,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-10",
+      "description_raw": "UBER   *TRIP",
+      "amount": -18.18,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-12",
+      "description_raw": "KITCHEN VALLEY MARKETPLAC",
+      "amount": -56.34,
+      "kind": "spend",
+      "merchant": "Corner Market"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-12",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -23.11,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-13",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -30.25,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-14",
+      "description_raw": "DISNEYPLUS",
+      "amount": -15.49,
+      "kind": "spend",
+      "merchant": "Disney Plus"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-16",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-17",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-17",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-17",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-17",
+      "description_raw": "APPLE.COM/BILL",
+      "amount": -2.99,
+      "kind": "spend",
+      "merchant": "Apple"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-18",
+      "description_raw": "SQ *TAQUERIA SOL",
+      "amount": -36.5,
+      "kind": "spend",
+      "merchant": "Taqueria Sol"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-18",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-18",
+      "description_raw": "TRANSIT*METRO FAREPAY",
+      "amount": -2.9,
+      "kind": "spend",
+      "merchant": "Metro Transit"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-20",
+      "description_raw": "WHOLEFDS MKT #10871",
+      "amount": -86.29,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-21",
+      "description_raw": "SQ *BLUE BOTTLE COFFEE",
+      "amount": -26.91,
+      "kind": "spend",
+      "merchant": "Blue Bottle"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-21",
+      "description_raw": "TST* LUNA PIZZERIA",
+      "amount": -23.65,
+      "kind": "spend",
+      "merchant": "Luna Pizzeria"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-21",
+      "description_raw": "NYTIMES*DIGITAL",
+      "amount": -4.0,
+      "kind": "spend",
+      "merchant": "NYTimes"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-21",
+      "description_raw": "CAPITAL ONE MOBILE PYMT",
+      "amount": 2244.04,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-22",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -49.22,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-22",
+      "description_raw": "UBER   *TRIP",
+      "amount": -16.49,
+      "kind": "spend",
+      "merchant": "Uber"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-23",
+      "description_raw": "WHOLEFDS MKT #10234",
+      "amount": -87.42,
+      "kind": "spend",
+      "merchant": "Whole Foods"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-24",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -25.49,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-24",
+      "description_raw": "HEADSPACE INC",
+      "amount": -12.99,
+      "kind": "spend",
+      "merchant": "Headspace"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-27",
+      "description_raw": "TRADER JOE'S #512",
+      "amount": -27.24,
+      "kind": "spend",
+      "merchant": "Trader Joes"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-27",
+      "description_raw": "TST* JOE COFFEE - DOWNTOW",
+      "amount": -33.03,
+      "kind": "spend",
+      "merchant": "Joe Coffee"
+    },
+    {
+      "account": "card",
+      "date": "2026-10-28",
+      "description_raw": "DD *DOORDASH MCDONALDS",
+      "amount": -18.51,
+      "kind": "spend",
+      "merchant": "DoorDash"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-01",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-02",
+      "description_raw": "PARKVIEW PROPERTIES DES:WEB PMTS ID:5942859575 INDN:ALEX DOE CO ID:XXXXX90211 WEB",
+      "amount": -1450.0,
+      "kind": "spend",
+      "merchant": "Parkview Properties"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-03",
+      "description_raw": "Online Banking transfer to SAV 8841 Confirmation# 3428605135",
+      "amount": -400.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-05",
+      "description_raw": "NAVIENT DES:LOAN PMT ID:3795742288 INDN:ALEX DOE CO ID:XXXXX30118 WEB",
+      "amount": -312.45,
+      "kind": "spend",
+      "merchant": "Navient"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-08",
+      "description_raw": "FIBERNET COMM DES:WEB PMTS ID:3301595691 INDN:ALEX DOE CO ID:XXXXX77340 WEB",
+      "amount": -59.99,
+      "kind": "spend",
+      "merchant": "Fibernet"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-11",
+      "description_raw": "CITY POWER AND LIGHT DES:BILL PAY ID:3179419893 INDN:ALEX DOE CO ID:XXXXX64420 WEB",
+      "amount": -101.4,
+      "kind": "spend",
+      "merchant": "City Power and Light"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-13",
+      "description_raw": "Zelle payment from JORDAN LEE for \"my half of electric\"; Conf# 12dd272d",
+      "amount": 50.7,
+      "kind": "p2p",
+      "merchant": "Jordan Lee"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-15",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-06-20",
+      "description_raw": "CAPITAL ONE DES:MOBILE PMT ID:XXXXX07000 INDN:ALEX DOE CO ID:XXXXX45671 WEB",
+      "amount": -487.12,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-01",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-02",
+      "description_raw": "PARKVIEW PROPERTIES DES:WEB PMTS ID:5069265501 INDN:ALEX DOE CO ID:XXXXX90211 WEB",
+      "amount": -1450.0,
+      "kind": "spend",
+      "merchant": "Parkview Properties"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-03",
+      "description_raw": "Online Banking transfer to SAV 8841 Confirmation# 3744112455",
+      "amount": -400.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-05",
+      "description_raw": "NAVIENT DES:LOAN PMT ID:9855630065 INDN:ALEX DOE CO ID:XXXXX30118 WEB",
+      "amount": -312.45,
+      "kind": "spend",
+      "merchant": "Navient"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-08",
+      "description_raw": "FIBERNET COMM DES:WEB PMTS ID:7809848565 INDN:ALEX DOE CO ID:XXXXX77340 WEB",
+      "amount": -59.99,
+      "kind": "spend",
+      "merchant": "Fibernet"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-11",
+      "description_raw": "CITY POWER AND LIGHT DES:BILL PAY ID:1949539216 INDN:ALEX DOE CO ID:XXXXX64420 WEB",
+      "amount": -81.17,
+      "kind": "spend",
+      "merchant": "City Power and Light"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-13",
+      "description_raw": "Zelle payment from JORDAN LEE for \"my half of electric\"; Conf# 49d43953",
+      "amount": 40.59,
+      "kind": "p2p",
+      "merchant": "Jordan Lee"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-15",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-19",
+      "description_raw": "IRS TREAS 310 DES:TAX REF ID:XXXXX0042 INDN:ALEX DOE CO ID:XXXXX12345 PPD",
+      "amount": 412.0,
+      "kind": "income",
+      "merchant": "IRS"
+    },
+    {
+      "account": "checking",
+      "date": "2026-07-20",
+      "description_raw": "CAPITAL ONE DES:MOBILE PMT ID:XXXXX07013 INDN:ALEX DOE CO ID:XXXXX45671 WEB",
+      "amount": -1203.05,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-01",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-02",
+      "description_raw": "PARKVIEW PROPERTIES DES:WEB PMTS ID:2599435267 INDN:ALEX DOE CO ID:XXXXX90211 WEB",
+      "amount": -1450.0,
+      "kind": "spend",
+      "merchant": "Parkview Properties"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-03",
+      "description_raw": "Online Banking transfer to SAV 8841 Confirmation# 7550669089",
+      "amount": -400.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-05",
+      "description_raw": "NAVIENT DES:LOAN PMT ID:9859611191 INDN:ALEX DOE CO ID:XXXXX30118 WEB",
+      "amount": -312.45,
+      "kind": "spend",
+      "merchant": "Navient"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-06",
+      "description_raw": "Zelle payment to RILEY CHEN for \"dinner, drinks\"; Conf# f16947cc",
+      "amount": -64.0,
+      "kind": "p2p",
+      "merchant": "Riley Chen"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-08",
+      "description_raw": "FIBERNET COMM DES:WEB PMTS ID:9845919668 INDN:ALEX DOE CO ID:XXXXX77340 WEB",
+      "amount": -59.99,
+      "kind": "spend",
+      "merchant": "Fibernet"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-11",
+      "description_raw": "CITY POWER AND LIGHT DES:BILL PAY ID:6644219119 INDN:ALEX DOE CO ID:XXXXX64420 WEB",
+      "amount": -91.18,
+      "kind": "spend",
+      "merchant": "City Power and Light"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-13",
+      "description_raw": "Zelle payment from JORDAN LEE for \"my half of electric\"; Conf# eb975729",
+      "amount": 45.59,
+      "kind": "p2p",
+      "merchant": "Jordan Lee"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-14",
+      "description_raw": "Zelle payment to SAM PATEL for \"concert tickets x3\"; Conf# f25ec84d",
+      "amount": -180.0,
+      "kind": "p2p",
+      "merchant": "Sam Patel"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-15",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-16",
+      "description_raw": "Zelle payment from RILEY CHEN for \"concert tickets\"; Conf# 8dbc7425",
+      "amount": 60.0,
+      "kind": "p2p",
+      "merchant": "Riley Chen"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-17",
+      "description_raw": "Zelle payment from CASEY MORGAN for \"concert\"; Conf# 4770f589",
+      "amount": 60.0,
+      "kind": "p2p",
+      "merchant": "Casey Morgan"
+    },
+    {
+      "account": "checking",
+      "date": "2026-08-20",
+      "description_raw": "CAPITAL ONE DES:MOBILE PMT ID:XXXXX07026 INDN:ALEX DOE CO ID:XXXXX45671 WEB",
+      "amount": -1139.4,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-01",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-02",
+      "description_raw": "PARKVIEW PROPERTIES DES:WEB PMTS ID:9053654215 INDN:ALEX DOE CO ID:XXXXX90211 WEB",
+      "amount": -1451.25,
+      "kind": "spend",
+      "merchant": "Parkview Properties"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-03",
+      "description_raw": "Online Banking transfer to SAV 8841 Confirmation# 8281238159",
+      "amount": -400.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-05",
+      "description_raw": "NAVIENT DES:LOAN PMT ID:8427910944 INDN:ALEX DOE CO ID:XXXXX30118 WEB",
+      "amount": -312.45,
+      "kind": "spend",
+      "merchant": "Navient"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-08",
+      "description_raw": "FIBERNET COMM DES:WEB PMTS ID:5209818936 INDN:ALEX DOE CO ID:XXXXX77340 WEB",
+      "amount": -59.99,
+      "kind": "spend",
+      "merchant": "Fibernet"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-09",
+      "description_raw": "ROBINHOOD DES:ACH DEPOSIT ID:XXXXX5521 INDN:ALEX DOE CO ID:XXXXX88001 WEB",
+      "amount": -200.0,
+      "kind": "internal_transfer",
+      "merchant": "Robinhood"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-11",
+      "description_raw": "CITY POWER AND LIGHT DES:BILL PAY ID:2795823848 INDN:ALEX DOE CO ID:XXXXX64420 WEB",
+      "amount": -85.56,
+      "kind": "spend",
+      "merchant": "City Power and Light"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-13",
+      "description_raw": "Zelle payment from JORDAN LEE for \"my half of electric\"; Conf# a4fd12aa",
+      "amount": 42.78,
+      "kind": "p2p",
+      "merchant": "Jordan Lee"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-15",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-20",
+      "description_raw": "CAPITAL ONE DES:MOBILE PMT ID:XXXXX07039 INDN:ALEX DOE CO ID:XXXXX45671 WEB",
+      "amount": -1211.83,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    },
+    {
+      "account": "checking",
+      "date": "2026-09-22",
+      "description_raw": "Online Banking transfer from SAV 8841 Confirmation# 3623879480",
+      "amount": 300.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-01",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-02",
+      "description_raw": "PARKVIEW PROPERTIES DES:WEB PMTS ID:7847766477 INDN:ALEX DOE CO ID:XXXXX90211 WEB",
+      "amount": -1450.0,
+      "kind": "spend",
+      "merchant": "Parkview Properties"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-03",
+      "description_raw": "Online Banking transfer to SAV 8841 Confirmation# 2526706729",
+      "amount": -400.0,
+      "kind": "internal_transfer",
+      "merchant": "Own savings"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-05",
+      "description_raw": "NAVIENT DES:LOAN PMT ID:2959386986 INDN:ALEX DOE CO ID:XXXXX30118 WEB",
+      "amount": -312.45,
+      "kind": "spend",
+      "merchant": "Navient"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-08",
+      "description_raw": "FIBERNET COMM DES:WEB PMTS ID:4607634174 INDN:ALEX DOE CO ID:XXXXX77340 WEB",
+      "amount": -59.99,
+      "kind": "spend",
+      "merchant": "Fibernet"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-11",
+      "description_raw": "CITY POWER AND LIGHT DES:BILL PAY ID:3852512026 INDN:ALEX DOE CO ID:XXXXX64420 WEB",
+      "amount": -138.46,
+      "kind": "spend",
+      "merchant": "City Power and Light"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-13",
+      "description_raw": "Zelle payment from JORDAN LEE for \"my half of electric\"; Conf# 19e9cb0e",
+      "amount": 69.23,
+      "kind": "p2p",
+      "merchant": "Jordan Lee"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-15",
+      "description_raw": "NORTHBRIDGE ANALYTICS DES:PAYROLL ID:XXXXX81234 INDN:ALEX DOE CO ID:XXXXX55012 PPD",
+      "amount": 2912.4,
+      "kind": "income",
+      "merchant": "Northbridge Analytics"
+    },
+    {
+      "account": "checking",
+      "date": "2026-10-20",
+      "description_raw": "CAPITAL ONE DES:MOBILE PMT ID:XXXXX07052 INDN:ALEX DOE CO ID:XXXXX45671 WEB",
+      "amount": -2244.04,
+      "kind": "card_payment",
+      "merchant": "Capital One card"
+    }
+  ]
+}

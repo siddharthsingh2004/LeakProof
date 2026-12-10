@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leakroom</title>
+<style>
+  :root {
+    --bg: #f3f5f2; --panel: #fafbf9; --ink: #1f2622; --muted: #66706a; --line: #d9dfd9;
+    --accent: #1f6b4f; --accent-ink: #fff; --warn-bg: #fff7e0; --warn-line: #e6d28a; --err: #a3321f; --link: #2a5f8f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .app { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 22px 20px; overflow-y: auto; }
+  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100vh; }
+  h1 { font: 700 24px Georgia, serif; margin: 0 0 2px; }
+  .tag { color: var(--muted); margin: 0 0 14px; }
+  aside h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+  aside p, aside li { font-size: 14px; margin: 4px 0; }
+  aside ul { padding-left: 18px; margin: 4px 0; }
+  button { font: inherit; cursor: pointer; }
+  .primary, #send { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 9px 16px; }
+  .primary:disabled, #send:disabled { opacity: .5; cursor: default; }
+  .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+  .ex { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-size: 13.5px; color: var(--ink); }
+  .ex:hover { border-color: var(--accent); }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-top: 8px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  #chat { overflow-y: auto; padding: 22px 24px; }
+  .turn { max-width: 860px; margin: 0 auto 22px; }
+  .you { background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 12px; width: fit-content; max-width: 90%; margin-left: auto; white-space: pre-wrap; }
+  .bot { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px 14px; margin-top: 12px; }
+  .bot h1, .bot h2, .bot h3 { font-family: Georgia, serif; margin: 16px 0 6px; font-size: 18px; }
+  .bot ul { padding-left: 20px; }
+  .bot a { color: var(--link); }
+  .bot table, .mini { border-collapse: collapse; font-size: 13.5px; margin: 8px 0; }
+  .bot th, .bot td, .mini th, .mini td { text-align: left; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+  .bot th, .mini th { color: var(--muted); font-weight: 600; }
+  .status { color: var(--muted); font-style: italic; }
+  details.calls { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  details.calls > summary { padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin: 6px 10px; font-size: 13px; }
+  .card > summary { padding: 6px 10px; cursor: pointer; }
+  .card pre { margin: 0; padding: 8px 10px; border-top: 1px solid var(--line); overflow: auto; font-size: 12px; max-height: 260px; }
+  .card .err { color: var(--err); }
+  .scroll { overflow-x: auto; padding: 0 10px; }
+  #questions { border-top: 1px solid var(--line); background: var(--warn-bg); padding: 12px 24px; max-height: 38vh; overflow-y: auto; display: none; }
+  #questions h3 { margin: 0 0 6px; font-size: 14px; }
+  .q { background: #fff; border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13.5px; }
+  .q label { display: block; padding: 2px 0; cursor: pointer; }
+  form#form { display: flex; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--panel); }
+  #q { flex: 1; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  @media (max-width: 800px) { .app { grid-template-columns: 1fr; height: auto; } aside { border-right: 0; border-bottom: 1px solid var(--line); } main { height: 90vh; } }
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <h1>Leakroom</h1>
+  <p class="tag">Find the leaks in your first-paycheck budget.</p>
+
+  <h2>1. Add your data</h2>
+  <div class="box">
+    <input type="file" id="files" multiple accept=".csv,text/csv">
+    <div class="row">
+      <button class="primary" id="upload">Upload CSVs</button>
+      <button class="ghost" id="demo">Use sample data</button>
+    </div>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:8px">Checking and credit card exports. Bank of America checking and Capital One card layouts are supported today. Files are read in memory for this session and never saved. Only upload your own data; <b>use sample data to try it</b>.</p>
+  </div>
+  <div id="statusbox"></div>
+
+  <h2>2. Tell it about you</h2>
+  <p>In your first message, be as descriptive as you can: your job and pay schedule, rent and roommates, which cards you uploaded, and what you want to fix. It then asks fewer questions.</p>
+  <p>The more you upload (other cards, Venmo, Amazon), the more accurate the answers. Anything not uploaded is unknown to it, and it will say so.</p>
+
+  <h2>3. Ask</h2>
+  <button class="ex">What subscriptions am I paying for, and did any go up in price?</button>
+  <button class="ex">Where does my money go each month?</button>
+  <button class="ex">How much surplus do I have to invest each month?</button>
+  <button class="ex">Show my biggest purchases and any charges that look wrong.</button>
+
+  <h2>How it stays honest</h2>
+  <p>Python and SQL do all the counting and pattern finding. The AI only decides which tool to run and explains the result. Open <b>“What it ran”</b> under any answer to see the exact queries. It does not give investment advice.</p>
+</aside>
+
+<main>
+  <header class="top"><span>Leakroom chat</span><button class="ghost" id="clear">New chat</button></header>
+  <div id="chat"></div>
+  <div id="questions"></div>
+  <form id="form">
+    <input id="q" placeholder="Describe your situation, or ask a question" autocomplete="off">
+    <button id="send">Send</button>
+  </form>
+</main>
+</div>
+
+<script>
+let sessionId = null, busy = false;
+const $ = id => document.getElementById(id);
+const chat = $("chat"), q = $("q"), send = $("send");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Small Markdown renderer: headings, bold, links, bullets, tables, paragraphs.
+function md(text) {
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+  const lines = text.split("\n"); let html = "", inList = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trimEnd();
+    const h = line.match(/^(#{1,3})\s+(.*)/), li = line.match(/^\s*[*-]\s+(.*)/);
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<div class="scroll"><table><tr>${cells(line).map(c => `<th>${inline(c)}</th>`).join("")}</tr>`;
+      i += 2;
+      while (i < lines.length && lines[i].includes("|")) { html += `<tr>${cells(lines[i]).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`; i++; }
+      html += "</table></div>"; i--; continue;
+    }
+    if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inline(li[1])}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (h) html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    else if (line.trim() === "---") html += "<hr>";
+    else if (line.trim()) html += `<p>${inline(line)}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+function visual(name, result) {
+  try {
+    const r = JSON.parse(result);
+    if (name === "run_sql" && r.columns) {
+      const rows = r.rows.slice(0, 12).map(row => `<tr>${row.map(v => `<td>${esc(v ?? "")}</td>`).join("")}</tr>`).join("");
+      return `<div class="scroll"><table class="mini"><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${rows}</table>${r.row_count > 12 ? `<small>${r.row_count} rows (first 12 shown)</small>` : ""}</div>`;
+    }
+    if (name === "find_recurring" && r.recurring) {
+      const rows = r.recurring.map(x => `<tr><td>${esc(x.merchant)}</td><td>${x.cadence}</td><td>${x.latest_amount}</td><td>${x.monthly_cost}</td><td>${x.amount_pattern}${x.price_change ? " " + x.price_change.from + "→" + x.price_change.to : ""}</td><td>${esc(x.confidence)}</td></tr>`).join("");
+      return `<div class="scroll"><table class="mini"><tr><th>Merchant</th><th>Cadence</th><th>Latest</th><th>Per month</th><th>Amount</th><th>Confidence</th></tr>${rows}</table></div>`;
+    }
+  } catch (e) {}
+  return "";
+}
+
+function calls(cs) {
+  if (!cs || !cs.length) return "";
+  let html = `<details class="calls"><summary>What it ran: ${cs.length} tool call${cs.length === 1 ? "" : "s"}</summary>`;
+  for (const c of cs) {
+    let pretty = c.result; try { pretty = JSON.stringify(JSON.parse(c.result), null, 2); } catch (e) {}
+    const isErr = c.result.startsWith('{"error"');
+    const label = c.name === "run_sql" && c.args.sql ? c.args.sql.replace(/\s+/g, " ").slice(0, 100) : JSON.stringify(c.args).slice(0, 90);
+    html += `<details class="card"><summary><b>${esc(c.name)}</b> <span style="color:var(--muted)">${esc(label)}</span></summary>${visual(c.name, c.result)}<pre class="${isErr ? "err" : ""}">${esc("Arguments: " + JSON.stringify(c.args, null, 2) + "\n\nResult (raw JSON): " + pretty)}</pre></details>`;
+  }
+  return html + "</details>";
+}
+
+function addBot(html) {
+  const t = document.createElement("div"); t.className = "turn"; t.innerHTML = html;
+  chat.appendChild(t); chat.scrollTop = chat.scrollHeight; return t;
+}
+
+function greet() {
+  addBot(`<div class="bot"><p><b>Hi, I'm Leakroom.</b> Add your checking and credit card CSVs on the left (or press <b>Use sample data</b>), then tell me about your situation.</p>
+  <p>Be as descriptive as you can in your first message: your job and pay schedule, rent and roommates, which accounts and cards you uploaded, and what you want to fix. The more you tell me and upload, the fewer questions I ask and the more accurate the numbers.</p></div>`);
+}
+
+function renderStatus(s) {
+  const box = $("statusbox");
+  if (!s || !s.loaded) { box.innerHTML = ""; $("questions").style.display = "none"; return; }
+  const files = s.files.map(f => `<li>${esc(f.file)}: ${f.rows} rows (${f.layout.replace("_", " ")})</li>`).join("");
+  const cov = Object.entries(s.coverage).map(([a, [x, y]]) => `${a}: ${x} to ${y}`).join("<br>");
+  box.innerHTML = `<h2>Loaded${s.sample ? " (sample data)" : ""}</h2><div class="box"><ul>${files}</ul><div style="color:var(--muted)">${cov}</div>
+    <div style="margin-top:4px">Fully covered months: ${s.complete_months.length ? s.complete_months.join(", ") : "none"}</div></div>
+    ${s.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("")}`;
+  renderQuestions(s);
+}
+
+function renderQuestions(s) {
+  const el = $("questions");
+  if (!s.questions.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  el.style.display = "block";
+  el.innerHTML = `<h3>${s.questions.length} thing${s.questions.length === 1 ? "" : "s"} I can't tell from the CSV. Your answers change the numbers.</h3>` +
+    s.questions.map((qq, i) => `<div class="q" data-payee="${esc(qq.payee)}"><div>${esc(qq.prompt)}</div>` +
+      Object.entries(qq.options).map(([k, label]) => `<label><input type="radio" name="q${i}" value="${esc(k)}"> ${esc(label)}</label>`).join("") + `</div>`).join("") +
+    `<button class="primary" id="apply">Apply my answers</button> <span style="color:var(--muted);font-size:12.5px">Unanswered ones stay out of the totals.</span>`;
+  $("apply").onclick = async () => {
+    const answers = {};
+    el.querySelectorAll(".q").forEach(d => { const c = d.querySelector("input:checked"); if (c) answers[d.dataset.payee] = c.value; });
+    if (!Object.keys(answers).length) return;
+    const res = await fetch("/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, answers }) });
+    const data = await res.json(); renderStatus(data.status);
+    addBot(`<div class="status">Applied ${Object.keys(answers).length} answer(s). Totals have been recalculated; ask again to see the new numbers.</div>`);
+  };
+}
+
+async function loadData(promise) {
+  $("upload").disabled = $("demo").disabled = true;
+  try {
+    const res = await promise; const data = await res.json();
+    if (data.session_id) sessionId = data.session_id;
+    if (!res.ok) { addBot(`<div class="bot"><p style="color:var(--err)">${esc(data.error)}</p>${data.detail ? `<small>${esc(data.detail)}</small>` : ""}</div>`); }
+    else { renderStatus(data.status); addBot(`<div class="status">Data loaded. Tell me about your situation, or ask a question.</div>`); }
+  } catch (e) { addBot(`<div class="status">Request failed: ${esc(e.message)}</div>`); }
+  $("upload").disabled = $("demo").disabled = false;
+}
+
+$("upload").onclick = () => {
+  const f = $("files").files; if (!f.length) { alert("Choose one or more CSV files first."); return; }
+  const fd = new FormData(); for (const x of f) fd.append("files", x); if (sessionId) fd.append("session_id", sessionId);
+  loadData(fetch("/upload", { method: "POST", body: fd }));
+};
+$("demo").onclick = () => loadData(fetch("/demo" + (sessionId ? "?session_id=" + sessionId : ""), { method: "POST" }));
+
+async function ask(text) {
+  if (busy || !text.trim()) return;
+  busy = true; send.disabled = true; q.value = "";
+  const turn = addBot(`<div class="you">${esc(text)}</div><div class="status">Running queries on your data…</div>`);
+  try {
+    const res = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, session_id: sessionId }) });
+    const data = await res.json(); sessionId = data.session_id;
+    turn.querySelector(".status").outerHTML = `<div class="bot">${md(data.response)}</div>${calls(data.tool_calls)}`;
+  } catch (e) { turn.querySelector(".status").textContent = "Request failed: " + e.message; }
+  busy = false; send.disabled = false; q.focus(); turn.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
+document.querySelectorAll(".ex").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+$("clear").onclick = async () => {
+  if (sessionId) await fetch("/clear?session_id=" + sessionId, { method: "POST" });
+  sessionId = null; chat.innerHTML = ""; renderStatus(null); greet();
+};
+greet();
+</script>
+</body>
+</html>

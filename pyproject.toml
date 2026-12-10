@@ -1,0 +1,22 @@
+[project]
+name = "leakroom"
+version = "0.1.0"
+description = "Leakroom: an agent that finds the leaks in a first-paycheck budget (FastAPI + LiteLLM + Gemini + DuckDB)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "litellm>=1.50",
+    "google-cloud-aiplatform>=1.40.0",
+    "duckdb>=1.0",
+    "python-multipart>=0.0.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
