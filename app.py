@@ -1,5 +1,6 @@
 """Leakroom: FastAPI server. In-memory sessions, so Cloud Run max instances must be 1. Nothing is saved to disk."""
 import asyncio
+import json
 import uuid
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
+from leakroom.actions import decide
 from leakroom.agent import chat_turn
 from leakroom.normalize import UnknownLayout
 from leakroom.session import Session
@@ -45,6 +47,12 @@ class ChatRequest(BaseModel):
     session_id: str | None = None
 
 
+class ActionRequest(BaseModel):
+    session_id: str
+    action_id: str
+    decision: str   # "approve" | "reject"
+
+
 class AnswerRequest(BaseModel):
     session_id: str
     answers: dict[str, str]
@@ -74,6 +82,7 @@ async def upload(files: list[UploadFile] = File(...), session_id: str | None = F
         loaded.append((f.filename or "upload.csv", decode(raw)))
     try:
         s.tags = {}
+        s.reset_actions()
         s.load(loaded)
     except UnknownLayout as e:
         return JSONResponse({"error": "I do not recognize this file's layout yet. Supported today: Bank of America checking "
@@ -101,6 +110,18 @@ def answer(req: AnswerRequest):
     return {"session_id": req.session_id, "status": s.status()}
 
 
+@app.post("/action")
+def action(req: ActionRequest):
+    """The ONLY route that approves a drafted action. The model has no tool that reaches it."""
+    s = sessions.get(req.session_id)
+    if s is None or not s.loaded:
+        return JSONResponse({"error": "No data loaded for this session."}, status_code=400)
+    result = decide(s, req.action_id, req.decision)
+    if "error" in result:
+        return JSONResponse({**result, "status": s.status()}, status_code=400)
+    return {"session_id": req.session_id, "result": result, "status": s.status()}
+
+
 @app.post("/chat")
 async def chat(request: ChatRequest):
     sid, s = get_session(request.session_id)
@@ -115,7 +136,15 @@ async def chat(request: ChatRequest):
         # Auth, billing, a model that is not running: show it in the chat, not as a 500.
         response, tool_calls = f"Something failed: {type(e).__name__}: {str(e)[:300]}", []
     history.append({"role": "assistant", "content": response})
-    return {"response": response, "session_id": sid, "tool_calls": tool_calls, "usage": usage, "status": s.status()}
+    charts = []
+    for c in tool_calls:
+        if c["name"] == "make_chart":
+            try:
+                charts.append(json.loads(c["result"])["chart"])
+            except (json.JSONDecodeError, KeyError):
+                pass
+    return {"response": response, "session_id": sid, "tool_calls": tool_calls, "usage": usage, "charts": charts,
+            "guardrail": usage.get("guardrail"), "status": s.status()}
 
 
 @app.post("/clear")

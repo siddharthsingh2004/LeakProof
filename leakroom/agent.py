@@ -7,6 +7,7 @@ import json
 
 import litellm
 
+from leakroom.guardrails import SAFE_REPLY, check
 from leakroom.tools import TOOLS, run_tool
 
 MODEL = "vertex_ai/gemini-3.5-flash"
@@ -44,7 +45,13 @@ and how much surplus is left. You work only from the CSVs the user uploaded, thr
    `category` is the bank's category for card rows and a rule-based one for checking rows; "Uncategorized" means
    unknown, so say that instead of inventing categories.
 8. Be brief and specific: lead with the answer, then a small table or short list. No filler, no cheerleading.
-9. If there is no data yet, or the user's first message is vague, ask them to be as descriptive as possible
+9. ACTIONS NEED APPROVAL. You may draft a subscription-cancellation email or a monthly savings target with
+   draft_action, only when the user asks or accepts your offer. A draft is not an action: the user must press Approve
+   in the panel next to the chat. Say "I drafted it, it is waiting for your approval". Never say it was sent, cancelled
+   or saved. Offer a cancellation draft only for a subscription the user says they do not use.
+10. CHARTS: call make_chart only when the user asks to see, show or chart something. Do not add charts to other answers.
+    After a chart, describe it in a sentence or two.
+11. If there is no data yet, or the user's first message is vague, ask them to be as descriptive as possible
    (their job and pay schedule, rent and roommates, which accounts and cards they uploaded, what they want to
    fix) so you can get it right without many questions.
 </rules>
@@ -82,6 +89,15 @@ def _parse_args(call) -> tuple[dict, str | None]:
         return {}, json.dumps({"error": "Tool arguments were not valid JSON.", "fix": "Resend them as a JSON object."})
 
 
+def _guard(text: str, usage: dict) -> str:
+    """Deterministic last line of defence for rule 5: a blocked answer is replaced, and the reason is recorded."""
+    reason = check(text)
+    if reason:
+        usage["guardrail"] = reason
+        return SAFE_REPLY
+    return text
+
+
 async def chat_turn(session, history: list[dict]) -> tuple[str, list[dict], dict]:
     """One user message. `history` = user/assistant turns so far, ending with the user's.
     Returns (reply text, tool-call log, token usage)."""
@@ -97,7 +113,7 @@ async def chat_turn(session, history: list[dict]) -> tuple[str, list[dict], dict
         reply = resp.choices[0].message
         messages.append(reply.model_dump())
         if not reply.tool_calls:
-            return reply.content or "Sorry, I could not produce an answer.", log, usage
+            return _guard(reply.content or "Sorry, I could not produce an answer.", usage), log, usage
 
         async def one(call):
             args, error = _parse_args(call)
@@ -115,4 +131,4 @@ async def chat_turn(session, history: list[dict]) -> tuple[str, list[dict], dict
     usage["model_calls"] += 1
     usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
     usage["completion_tokens"] += resp.usage.completion_tokens or 0
-    return resp.choices[0].message.content or "I could not finish this one. Try a narrower question.", log, usage
+    return _guard(resp.choices[0].message.content or "I could not finish this one. Try a narrower question.", usage), log, usage

@@ -36,5 +36,15 @@ def budget_summary(session, buffer_pct: float = 10.0) -> dict:
     unmatched = len(rep.card_payments.get("unmatched_checking_payments", []))
     if unmatched:
         out["card_payments_to_cards_not_uploaded"] = unmatched
+    if session.goals.get("monthly_savings_target") is not None and "avg_monthly_left_over" in out:
+        t = session.goals["monthly_savings_target"]
+        out["approved_savings_target"] = {"per_month": t, "left_over_after_target": round(out["avg_monthly_left_over"] - t, 2)}
+    if session.approved_cancellations:
+        from leakroom.recurring import find_recurring
+        rec = {r["merchant"]: r for r in find_recurring(con)["recurring"]}
+        got = [rec[m] for m in session.approved_cancellations if m in rec]
+        out["approved_cancellations"] = {"merchants": [r["merchant"] for r in got],
+                                         "saved_per_month": round(sum(r["monthly_cost"] for r in got), 2),
+                                         "saved_per_year": round(sum(r["annual_cost"] for r in got), 2)}
     out["disclaimer"] = DISCLAIMER
     return out

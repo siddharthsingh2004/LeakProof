@@ -64,4 +64,4 @@ def test_answering_a_question_changes_the_numbers_and_closes_it(truth):
 
 
 def test_every_tool_schema_has_a_name_and_params():
-    assert {t["function"]["name"] for t in TOOLS} == {"run_sql", "find_recurring", "budget_summary"}
+    assert {t["function"]["name"] for t in TOOLS} == {"run_sql", "find_recurring", "budget_summary", "make_chart", "draft_action"}

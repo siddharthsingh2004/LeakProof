@@ -13,7 +13,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
   .app { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100vh; }
   aside { background: var(--panel); border-right: 1px solid var(--line); padding: 22px 20px; overflow-y: auto; }
-  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100vh; }
+  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; height: 100vh; }
   h1 { font: 700 24px Georgia, serif; margin: 0 0 2px; }
   .tag { color: var(--muted); margin: 0 0 14px; }
   aside h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
@@ -51,6 +51,16 @@
   #questions h3 { margin: 0 0 6px; font-size: 14px; }
   .q { background: #fff; border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13.5px; }
   .q label { display: block; padding: 2px 0; cursor: pointer; }
+  #actions { border-top: 1px solid var(--line); background: #eef5f0; padding: 12px 24px; max-height: 40vh; overflow-y: auto; display: none; }
+  #actions h3 { margin: 0 0 6px; font-size: 14px; }
+  .act { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 13.5px; }
+  .act pre { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 12.5px/1.45 ui-monospace, Menlo, monospace; margin: 6px 0; }
+  .pill { font-size: 11.5px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+  .pill.approved { background: #dff1e6; border-color: #9fcfb2; } .pill.rejected { background: #eee; border-color: var(--line); color: var(--muted); }
+  .chart { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+  .chart h4 { margin: 2px 0 6px; font-size: 14px; } .chart small { color: var(--muted); }
+  .chart svg { width: 100%; height: auto; display: block; } .chart text { font: 12px -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .guard { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; margin-top: 8px; }
   form#form { display: flex; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--panel); }
   #q { flex: 1; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   @media (max-width: 800px) { .app { grid-template-columns: 1fr; height: auto; } aside { border-right: 0; border-bottom: 1px solid var(--line); } main { height: 90vh; } }
@@ -82,6 +92,8 @@
   <button class="ex">Where does my money go each month?</button>
   <button class="ex">How much surplus do I have to invest each month?</button>
   <button class="ex">Show my biggest purchases and any charges that look wrong.</button>
+  <button class="ex">Show me a chart of my spending by category.</button>
+  <button class="ex">Draft an email to cancel Headspace.</button>
 
   <h2>How it stays honest</h2>
   <p>Python and SQL do all the counting and pattern finding. The AI only decides which tool to run and explains the result. Open <b>“What it ran”</b> under any answer to see the exact queries. It does not give investment advice.</p>
@@ -91,6 +103,7 @@
   <header class="top"><span>Leakroom chat</span><button class="ghost" id="clear">New chat</button></header>
   <div id="chat"></div>
   <div id="questions"></div>
+  <div id="actions"></div>
   <form id="form">
     <input id="q" placeholder="Describe your situation, or ask a question" autocomplete="off">
     <button id="send">Send</button>
@@ -176,6 +189,64 @@ function renderStatus(s) {
     <div style="margin-top:4px">Fully covered months: ${s.complete_months.length ? s.complete_months.join(", ") : "none"}</div></div>
     ${s.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("")}`;
   renderQuestions(s);
+  renderActions(s.actions || []);
+}
+
+const money = v => "$" + Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+function actionBody(a) {
+  if (a.type === "cancel_subscription") {
+    const e = a.email;
+    return `<pre>Subject: ${esc(e.subject)}\n\n${esc(e.body)}</pre><div>Cancelling saves ${money(a.monthly_cost)} per month (${money(a.annual_cost)} per year).</div>`;
+  }
+  const t = a.target;
+  return `<div>Set aside <b>${money(t.monthly_amount)}</b> per month (${t.pct_of_avg_income}% of average income). Average left over is ${money(t.avg_monthly_left_over)}, so ${money(t.left_over_after_target)} would remain. This is a number you set aside, not a recommendation about what to invest in.</div>`;
+}
+
+function renderActions(list) {
+  const el = $("actions");
+  if (!list.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  el.style.display = "block";
+  el.innerHTML = `<h3>Drafts waiting for you. Nothing is sent or changed until you approve.</h3>` + list.map(a => {
+    const pending = a.status === "pending";
+    const done = a.status === "approved" && a.type === "cancel_subscription"
+      ? `<div class="row"><button class="ghost" data-copy="${a.id}">Copy email</button> <a href="mailto:?subject=${encodeURIComponent(a.email.subject)}&body=${encodeURIComponent(a.email.body)}">Open in my email app</a></div><small>Leakroom does not send email. Send it yourself, to the company's support address.</small>` : "";
+    return `<div class="act" data-id="${a.id}"><b>${esc(a.title)}</b><span class="pill ${a.status}">${pending ? "Waiting for your approval" : a.status}</span>${actionBody(a)}
+      ${pending ? `<div class="row"><button class="primary" data-d="approve">Approve</button><button class="ghost" data-d="reject">Reject</button></div>` : done}</div>`;
+  }).join("");
+  el.querySelectorAll("button[data-d]").forEach(b => b.onclick = async () => {
+    const id = b.closest(".act").dataset.id;
+    const res = await fetch("/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, action_id: id, decision: b.dataset.d }) });
+    const data = await res.json(); renderStatus(data.status);
+    if (res.ok) addBot(`<div class="status">${b.dataset.d === "approve" ? "Approved" : "Rejected"}: ${esc(list.find(x => x.id === id).title)}. ${b.dataset.d === "approve" ? "Ask for your budget summary to see the effect." : ""}</div>`);
+  });
+  el.querySelectorAll("button[data-copy]").forEach(b => b.onclick = () => {
+    const a = list.find(x => x.id === b.dataset.copy); navigator.clipboard.writeText(a.email.subject + "\n\n" + a.email.body); b.textContent = "Copied";
+  });
+}
+
+// Inline SVG charts, no libraries. Bars are labelled with their values; colours are never the only signal.
+function chartHtml(c) {
+  const COL = ["#1f6b4f", "#b5651d"], max = Math.max(1, ...c.series.flatMap(s => s.values));
+  let svg = "";
+  if (c.orientation === "h") {
+    const L = 170, R = 80, W = 640, H = 26, v = c.series[0].values;
+    svg = `<svg viewBox="0 0 ${W} ${v.length * H + 6}" role="img" aria-label="${esc(c.title)}">` + c.labels.map((lab, i) => {
+      const w = Math.max(1, (W - L - R) * v[i] / max);
+      return `<text x="${L - 8}" y="${i * H + 17}" text-anchor="end">${esc(lab.length > 24 ? lab.slice(0, 23) + "…" : lab)}</text><rect x="${L}" y="${i * H + 4}" width="${w}" height="${H - 8}" rx="3" fill="${COL[0]}"/><text x="${L + w + 6}" y="${i * H + 17}">${money(v[i])}</text>`;
+    }).join("") + "</svg>";
+  } else {
+    const W = 640, Ht = 220, top = 20, base = Ht - 30, n = c.labels.length, g = (W - 20) / n, bw = Math.min(34, g / (c.series.length + 1));
+    svg = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(c.title)}">` + c.labels.map((lab, i) => {
+      const bars = c.series.map((s, k) => {
+        const h = (base - top) * s.values[i] / max, x = 10 + i * g + (g - bw * c.series.length) / 2 + k * bw;
+        return `<rect x="${x}" y="${base - h}" width="${bw - 2}" height="${h}" rx="2" fill="${COL[k % 2]}"/><text x="${x + bw / 2 - 1}" y="${base - h - 4}" text-anchor="middle" style="font-size:10px">${Math.round(s.values[i] / 100) / 10}k</text>`;
+      }).join("");
+      return bars + `<text x="${10 + i * g + g / 2}" y="${Ht - 10}" text-anchor="middle">${esc(lab.slice(2))}</text>`;
+    }).join("") + `<line x1="10" x2="${W - 10}" y1="${base}" y2="${base}" stroke="#999"/></svg>`;
+  }
+  const legend = c.series.length > 1 ? `<div>${c.series.map((s, k) => `<span style="color:${["#1f6b4f", "#b5651d"][k % 2]}">■</span> ${esc(s.name)}`).join(" &nbsp; ")}</div>` : "";
+  return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}${svg}${c.footnote ? `<small>${esc(c.footnote)}</small>` : ""}</div>`;
 }
 
 function renderQuestions(s) {
@@ -221,7 +292,8 @@ async function ask(text) {
   try {
     const res = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, session_id: sessionId }) });
     const data = await res.json(); sessionId = data.session_id;
-    turn.querySelector(".status").outerHTML = `<div class="bot">${md(data.response)}</div>${calls(data.tool_calls)}`;
+    turn.querySelector(".status").outerHTML = `<div class="bot">${md(data.response)}</div>${(data.charts || []).map(chartHtml).join("")}${data.guardrail ? `<div class="guard">Guardrail: an answer that gave investment advice was replaced (${esc(data.guardrail)}).</div>` : ""}${calls(data.tool_calls)}`;
+    if (data.status) renderStatus(data.status);
   } catch (e) { turn.querySelector(".status").textContent = "Request failed: " + e.message; }
   busy = false; send.disabled = false; q.focus(); turn.scrollIntoView({ behavior: "smooth", block: "start" });
 }
