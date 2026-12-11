@@ -28,7 +28,9 @@ TOOLS = [
         "description": "Monthly income, spending and what is left over, plus the investable surplus per month "
                        "(income minus spending minus a buffer). Includes which months are fully covered by every uploaded "
                        "account and any data warnings. Call this for 'how much can I invest', 'where does my money go', "
-                       "or any overall picture.",
+                       "or any overall picture. If the user set budget goals, it also returns budget_check: actual needs, "
+                       "wants and saving against their targets, and category_limits: each category limit the user set against actual spending. It also returns alerts: limits crossed or nearly "
+                       "crossed this month, missed goals, price rises and new recurring charges.",
         "parameters": {"type": "object", "properties": {"buffer_pct": {
             "type": "number", "description": "Safety buffer as a percent of income to keep uninvested. Default 10."}}}}},
     {"type": "function", "function": {

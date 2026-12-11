@@ -7,6 +7,7 @@ import json
 
 import litellm
 
+from leakroom.goals import category_questions
 from leakroom.guardrails import SAFE_REPLY, check
 from leakroom.tools import TOOLS, run_tool
 
@@ -54,6 +55,20 @@ and how much surplus is left. You work only from the CSVs the user uploaded, thr
 11. If there is no data yet, or the user's first message is vague, ask them to be as descriptive as possible
    (their job and pay schedule, rent and roommates, which accounts and cards they uploaded, what they want to
    fix) so you can get it right without many questions.
+12. BUDGET GOALS: if the session state lists the user's budget goals (percent of income for needs, wants and saving),
+    use budget_summary's budget_check to say where they are over or under. Quote its numbers exactly. These are the
+    user's own targets, not advice; do not say what the targets should be. If budget_summary returns category_limits
+    (dollar limits per category the user set), report each one's average against its limit and the months that went
+    over, quoting the tool's numbers exactly. Do not suggest raising or lowering a limit. If it returns alerts, report
+    them as given (their detail text is computed from the data); do not add or invent alerts.
+13. CATEGORIES DRIVE NEEDS VS WANTS, SO ASK, DO NOT ASSUME. Each transaction's category decides whether it is a need
+    (rent, loans, utilities, phone/internet, insurance, health, groceries, transport, education) or a want (dining,
+    shopping, entertainment, travel, gifts). Vague bank categories such as Merchandise or Other are shown to the user
+    as "what category is this?" cards next to the chat. Whenever budget_check shows still_assumed_from_category above
+    zero, or the session state shows merchants waiting, say the split is partly a guess and point to those cards. If
+    the user asks about a specific merchant or purchase and you cannot tell its category (groceries or a gadget? a
+    commute or a trip?), ask them in the chat before judging it. Never call spending wasteful or excessive on your
+    own; report numbers against the user's own targets.
 </rules>
 """
 
@@ -71,7 +86,11 @@ def system_prompt(session) -> str:
                  if r.questions else "none")
         state = (f"Files: {', '.join(f['file'] + ' [' + f['layout'] + ']' for f in r.files)}. "
                  f"Coverage: {r.coverage}. Open questions for the user: {qtext}. "
-                 f"Answered so far: {session.tags or 'none'}." + (" This is SAMPLE data, not the user's." if session.sample else ""))
+                 f"Answered so far: {session.tags or 'none'}. "
+                 f"Budget goals (percent of income): {session.budget or 'not set'}. "
+                 f"Category limits (dollars per month): {session.category_limits or 'none set'}. "
+                 f"Merchants whose bank category is too vague and that the user has not categorized yet: "
+                 f"{len(category_questions(session, max_n=1000))}." + (" This is SAMPLE data, not the user's." if session.sample else ""))
     return SYSTEM + f"\n<session_state>\n{state}\n</session_state>"
 
 

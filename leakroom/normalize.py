@@ -8,12 +8,13 @@ from __future__ import annotations
 import csv
 import io
 import re
-from dataclasses import dataclass, field, asdict
+from collections import Counter
+from dataclasses import dataclass, field, asdict, replace
 from datetime import date, datetime, timedelta
 
 import duckdb
 
-from leakroom.p2p import net_p2p, build_questions
+from leakroom.p2p import CATEGORIES, net_p2p, build_questions
 
 KINDS = ("spend", "income", "fee", "refund", "card_payment", "internal_transfer", "p2p")
 
@@ -146,11 +147,14 @@ CHECKING_CATEGORIES = [
 UNCATEGORIZED = "Uncategorized"
 
 
+BANK_CATEGORY_ALIASES = {"Internet": "Internet & phone", "Phone/Cable": "Internet & phone"}
+
+
 def assign_category(r: Row) -> str:
     """Card rows keep the bank's category. Checking rows use the rules above. Unknown stays 'Uncategorized':
     saying we do not know is better than inventing a category."""
     if r.bank_category and r.bank_category != "Payment/Credit":
-        return r.bank_category
+        return BANK_CATEGORY_ALIASES.get(r.bank_category, r.bank_category)
     for pat, cat in CHECKING_CATEGORIES:
         if re.search(pat, r.description_raw, re.I):
             return cat
@@ -205,18 +209,24 @@ def match_card_payments(rows: list[Row], window_days: int = 3) -> dict:
     return {"matched": len(pairs), "pairs": pairs, "unmatched_checking_payments": unmatched}
 
 
-def complete_months(coverage: dict[str, tuple[str, str]], tol_days: int = 7) -> list[str]:
-    """Months fully covered by EVERY account in `coverage` (account -> (first, last) ISO dates).
-    An edge month counts as covered if the account's data starts/ends within tol_days of the month's edge."""
+def _ranges(v) -> list[tuple[date, date]]:
+    """One (first, last) pair, or a list of them, as dates."""
+    pairs = [v] if isinstance(v[0], str) else list(v)
+    return [(date.fromisoformat(x), date.fromisoformat(y)) for x, y in pairs]
+
+
+def complete_months(coverage: dict, tol_days: int = 7) -> list[str]:
+    """Months fully covered by EVERY account in `coverage` (account -> a (first, last) ISO pair, or a list of pairs
+    when uploads left gaps). An edge month counts as covered if one range starts/ends within tol_days of its edge."""
     if not coverage:
         return []
-    ranges = [(date.fromisoformat(a), date.fromisoformat(b)) for a, b in coverage.values()]
-    lo, hi = max(a for a, _ in ranges), min(b for _, b in ranges)
+    per = [_ranges(v) for v in coverage.values()]
+    lo, hi = max(min(a for a, _ in iv) for iv in per), min(max(b for _, b in iv) for iv in per)
     out, y, m = [], lo.year, lo.month
     while (y, m) <= (hi.year, hi.month):
         start = date(y, m, 1)
         end = (date(y + (m == 12), m % 12 + 1, 1)) - timedelta(days=1)
-        if all(a <= start + timedelta(days=tol_days) and b >= end - timedelta(days=tol_days) for a, b in ranges):
+        if all(any(a <= start + timedelta(days=tol_days) and b >= end - timedelta(days=tol_days) for a, b in iv) for iv in per):
             out.append(f"{y}-{m:02d}")
         y, m = (y + (m == 12), m % 12 + 1)
     return out
@@ -235,36 +245,88 @@ class Report:
     warnings: list[str] = field(default_factory=list)
 
 
-def normalize(files: list[tuple[str, str]], tags: dict[str, str] | None = None) -> tuple[list[Row], Report]:
-    """files: [(filename, text)]. tags: the user's answers to earlier questions (payee -> choice).
-    Returns normalized rows and a report of what happened."""
-    rows: list[Row] = []
-    rep = Report()
-    stated: dict[str, tuple[date, date]] = {}
+GAP_DAYS = 7   # ranges closer than this are one stretch (card files have no stated range, so a quiet week is not a gap)
+
+
+@dataclass
+class Parsed:
+    """What was read from the CSVs, before any judgement: raw rows, the date range each file covers, a log of files.
+    This is what gets saved for a returning user. Everything else is rebuilt from it, so numbers come from one path."""
+    rows: list[Row] = field(default_factory=list)
+    intervals: dict = field(default_factory=dict)     # account -> list of (first, last) ISO dates, merged
+    file_log: list[dict] = field(default_factory=list)
+    skipped_lines: int = 0
+
+
+def row_key(r: Row) -> tuple:
+    return (r.date.isoformat(), r.account, r.description_raw, round(r.amount, 2))
+
+
+def merge_intervals(ivs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for a, b in sorted(ivs):
+        if out and date.fromisoformat(a) <= date.fromisoformat(out[-1][1]) + timedelta(days=GAP_DAYS):
+            out[-1] = (out[-1][0], max(b, out[-1][1]))
+        else:
+            out.append((a, b))
+    return out
+
+
+def add_files(parsed: Parsed, files: list[tuple[str, str]]) -> dict:
+    """Parse CSVs and merge them into `parsed`. Raises UnknownLayout BEFORE changing anything.
+    Rows already present are not added again: an overlapping export must not double count. Two identical same-day rows
+    are kept when the file really has two, so the merge keeps max(copies already held, copies in the new file)."""
+    staged = []
     for name, text in files:
-        layout = detect_layout(text)  # raises UnknownLayout
-        parsed, skipped = (parse_bofa if layout == "bofa_checking" else parse_capone)(text, name)
-        rows += parsed
-        rep.skipped_lines += len(skipped)
-        rep.files.append({"file": name, "layout": layout, "rows": len(parsed), "skipped": len(skipped)})
-        if layout == "bofa_checking" and bofa_statement_range(text):
-            stated[("checking")] = bofa_statement_range(text)
-    rows.sort(key=lambda r: (r.date, r.account))
+        layout = detect_layout(text)
+        rows, skipped = (parse_bofa if layout == "bofa_checking" else parse_capone)(text, name)
+        rng = bofa_statement_range(text) if layout == "bofa_checking" else None
+        if rng is None and rows:
+            rng = (min(r.date for r in rows), max(r.date for r in rows))
+        staged.append((name, layout, rows, skipped, rng))
+    new = dup = 0
+    for name, layout, rows, skipped, rng in staged:
+        have, incoming, taken = Counter(row_key(r) for r in parsed.rows), Counter(row_key(r) for r in rows), Counter()
+        added = []
+        for r in rows:
+            k = row_key(r)
+            if taken[k] < incoming[k] - have[k]:
+                taken[k] += 1
+                added.append(r)
+        parsed.rows += added
+        new, dup = new + len(added), dup + len(rows) - len(added)
+        parsed.skipped_lines += len(skipped)
+        entry = {"file": name, "layout": layout, "rows": len(rows), "skipped": len(skipped)}
+        if entry not in parsed.file_log:           # the same export added twice is listed once
+            parsed.file_log.append(entry)
+        if rng:
+            acct = "checking" if layout == "bofa_checking" else "card"
+            parsed.intervals[acct] = merge_intervals(parsed.intervals.get(acct, []) + [(rng[0].isoformat(), rng[1].isoformat())])
+    return {"new": new, "duplicates": dup}
+
+
+def build(parsed: Parsed, tags: dict[str, str] | None = None) -> tuple[list[Row], Report]:
+    """Judge the parsed rows: classify, name merchants, match card payments, net person-to-person money, find gaps.
+    `parsed` is not changed, so this can run again whenever the user answers a question."""
+    rows = sorted((replace(r) for r in parsed.rows), key=lambda r: (r.date, r.account))
+    rep = Report(files=[dict(f) for f in parsed.file_log], skipped_lines=parsed.skipped_lines)
     for i, r in enumerate(rows):
         r.txn_id = f"t{i:05d}"
         r.kind = classify(r)
         r.merchant = clean_merchant(r.description_raw)
         r.category = assign_category(r)
+        if r.kind == "spend" and (tags or {}).get(r.merchant) in CATEGORIES:   # the user told us what this merchant is
+            r.category = tags[r.merchant]
         r.spend_amount = r.amount if r.kind in ("spend", "fee", "refund") else 0.0
     rep.card_payments = match_card_payments(rows)
     rep.p2p = net_p2p(rows, tags)
     rep.questions = build_questions(rows, rep.p2p, tags)
     for acct in ("checking", "card"):
-        ds = [r.date for r in rows if r.account == acct]
-        if acct in stated:
-            rep.coverage[acct] = (stated[acct][0].isoformat(), stated[acct][1].isoformat())
-        elif ds:
-            rep.coverage[acct] = (min(ds).isoformat(), max(ds).isoformat())
+        ivs = parsed.intervals.get(acct)
+        if ivs:
+            rep.coverage[acct] = tuple(ivs[0]) if len(ivs) == 1 else [tuple(i) for i in ivs]
+            for (_, end1), (start2, _) in zip(ivs, ivs[1:]):
+                rep.warnings.append(f"No {acct} data between {end1} and {start2}. Months in that gap are not counted.")
     if len(rep.coverage) == 2:
         full = set(complete_months(rep.coverage))  # months every account covers
         span = set(complete_months({"checking": rep.coverage["checking"]})) | set(complete_months({"card": rep.coverage["card"]}))
@@ -276,6 +338,14 @@ def normalize(files: list[tuple[str, str]], tags: dict[str, str] | None = None) 
         rep.warnings.append(f"{len(rep.card_payments['unmatched_checking_payments'])} card payment(s) in checking "
                             "have no match in an uploaded card file; spending on those cards is unknown.")
     return rows, rep
+
+
+def normalize(files: list[tuple[str, str]], tags: dict[str, str] | None = None) -> tuple[list[Row], Report]:
+    """files: [(filename, text)]. tags: the user's answers to earlier questions (payee -> choice).
+    Returns normalized rows and a report of what happened."""
+    parsed = Parsed()
+    add_files(parsed, files)
+    return build(parsed, tags)
 
 
 def load_duckdb(rows: list[Row], con: duckdb.DuckDBPyConnection | None = None) -> duckdb.DuckDBPyConnection:

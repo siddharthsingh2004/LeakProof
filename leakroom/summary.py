@@ -46,5 +46,14 @@ def budget_summary(session, buffer_pct: float = 10.0) -> dict:
         out["approved_cancellations"] = {"merchants": [r["merchant"] for r in got],
                                          "saved_per_month": round(sum(r["monthly_cost"] for r in got), 2),
                                          "saved_per_year": round(sum(r["annual_cost"] for r in got), 2)}
+    from leakroom.goals import budget_check, limits_check
+    check, lim = budget_check(session), limits_check(session)
+    if check:
+        out["budget_check"] = check
+    if lim:
+        out["category_limits"] = lim
+    alerts = session.alerts()
+    if alerts:
+        out["alerts"] = alerts
     out["disclaimer"] = DISCLAIMER
     return out

@@ -1190,6 +1190,23 @@ wheels = [
 ]
 
 [[package]]
+name = "google-cloud-firestore"
+version = "2.34.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "google-api-core", extra = ["grpc"] },
+    { name = "google-auth" },
+    { name = "google-cloud-core" },
+    { name = "grpcio" },
+    { name = "proto-plus" },
+    { name = "protobuf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6a/38/38c487533cadf62e84f63b86484e21563c0b28e3312c6a1bfc832338b77b/google_cloud_firestore-2.34.3.tar.gz", hash = "sha256:d4f28bd3781893da22415a32f1bd70ae5f4c6dfa9638585eed6121007813caff", size = 677903, upload-time = "2026-12-10T20:57:58.064Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/6c/6973f81eda646eea59818c5f9353fd2a4bedde39119f8b8f7098bb6e6919/google_cloud_firestore-2.34.3-py3-none-any.whl", hash = "sha256:177ddf21154344e4917e41bdb93e225605b9f5fe0c62f446359c9ed5a48dea33", size = 445564, upload-time = "2026-12-10T20:57:56.721Z" },
+]
+
+[[package]]
 name = "google-cloud-resource-manager"
 version = "1.19.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1989,6 +2006,7 @@ dependencies = [
     { name = "fastapi", version = "0.162.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "fastapi", version = "0.166.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "google-cloud-aiplatform" },
+    { name = "google-cloud-firestore" },
     { name = "litellm" },
     { name = "python-multipart", version = "0.0.32", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "python-multipart", version = "0.0.34", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2006,6 +2024,7 @@ requires-dist = [
     { name = "duckdb", specifier = ">=1.0" },
     { name = "fastapi", specifier = ">=0.109.0" },
     { name = "google-cloud-aiplatform", specifier = ">=1.40.0" },
+    { name = "google-cloud-firestore", specifier = ">=2.34.3" },
     { name = "litellm", specifier = ">=1.50" },
     { name = "python-multipart", specifier = ">=0.0.9" },
     { name = "uvicorn", specifier = ">=0.27.0" },

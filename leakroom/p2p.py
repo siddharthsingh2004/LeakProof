@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
-CATEGORIES = ["Rent", "Food & dining", "Groceries", "Shopping", "Travel", "Bills & utilities",
-              "Gifts & social", "Other"]
+CATEGORIES = ["Rent", "Groceries", "Dining", "Transport", "Shopping", "Entertainment", "Health Care", "Travel",
+              "Bills & utilities", "Education", "Gifts & social", "Other"]   # the user's choices; names match the bank's where they overlap
 NOT_SPENDING = "not_spending"
 INFLOW_ROLES = {"repayment": "Paying me back for something I sent them money for (a split I fronted)",
                 "reimbursement": "Their share of a bill I paid myself (rent, utilities, groceries)",

@@ -4,17 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leakroom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b4f'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@500,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f5f2; --panel: #fafbf9; --ink: #1f2622; --muted: #66706a; --line: #d9dfd9;
-    --accent: #1f6b4f; --accent-ink: #fff; --warn-bg: #fff7e0; --warn-line: #e6d28a; --err: #a3321f; --link: #2a5f8f;
+    --serif: "Bespoke Serif", Georgia, serif; --sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #f8faf9; --panel: #fafbf9; --ink: #1f2622; --muted: #66706a; --line: #d9dfd9;
+    --accent: #047857; --accent-ink: #fff; --warn-bg: #fff7e0; --warn-line: #e6d28a; --err: #a3321f; --link: #2a5f8f;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  /* ---- landing ---- */
+  #landing { min-height: 100vh; display: flex; flex-direction: column; color: #064e3b;
+    background: radial-gradient(ellipse 80% 55% at 50% 0%, #e3f2ec 0%, rgba(248,250,249,0) 70%), var(--bg); }
+  body.landed #landing { display: none; }
+  body:not(.landed) .app { display: none; }
+  .lp-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .lp-head { height: 96px; display: flex; align-items: center; justify-content: space-between; }
+  .lp-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: #022c22; }
+  .lp-mark { width: 40px; height: 40px; border-radius: 12px; background: #059669; display: grid; place-items: center; color: #fff; }
+  .lp-nav { display: flex; align-items: center; gap: 32px; }
+  .lp-nav a { font-size: 14px; font-weight: 500; color: rgba(6,78,59,.6); text-decoration: none; transition: color .3s; }
+  .lp-nav a:hover { color: #064e3b; }
+  .lp-signin { padding: 10px 20px; border-radius: 999px; background: #ecfdf5; border: 1px solid #d1fae5; color: #047857; font: 600 14px var(--sans); cursor: default; opacity: .8; }
+  .lp-hero { text-align: center; padding: 48px 0 24px; max-width: 896px; margin: 0 auto; }
+  .lp-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(209,250,229,.5); border: 1px solid rgba(167,243,208,.6); color: #047857; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 32px; animation: lpfade .7s ease both; }
+  .lp-badge i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  .lp-hero h1 { font: 700 clamp(44px, 7vw, 76px)/1.1 var(--serif); letter-spacing: -.02em; color: #022c22; margin: 0 0 24px; }
+  .lp-hero h1 span { color: #059669; }
+  .lp-hero p { font-size: clamp(17px, 2vw, 20px); line-height: 1.65; color: rgba(6,78,59,.6); max-width: 672px; margin: 0 auto 48px; }
+  .glass { max-width: 672px; margin: 0 auto; padding: 32px; border-radius: 40px; background: rgba(255,255,255,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #fff; box-shadow: 0 25px 50px -12px rgba(6,78,59,.07); }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cta > * { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 16px; border-radius: 24px; text-align: center; transition: all .3s; font-family: var(--sans); }
+  .drop { background: #fff; border: 2px dashed #a7f3d0; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .drop:hover, .drop.over { border-color: #10b981; background: #f0fdf9; }
+  .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .sample { background: #064e3b; border: 1px solid #064e3b; color: #fff; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(6,78,59,.2); }
+  .sample:hover { background: #022c22; }
+  .ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 16px; transition: transform .3s; }
+  .ico svg { width: 30px; height: 30px; }
+  .drop .ico { background: #d1fae5; color: #059669; } .drop:hover .ico { transform: scale(1.1); }
+  .sample .ico { background: #065f46; color: #34d399; } .sample:hover .ico { transform: rotate(12deg); }
+  .cta h3 { margin: 0; font-size: 18px; font-weight: 700; } .drop h3 { color: #064e3b; }
+  .cta small { margin-top: 4px; font-size: 12px; } .drop small { color: rgba(6,78,59,.5); } .sample small { color: rgba(110,231,183,.7); }
+  .cta .busy { opacity: .6; pointer-events: none; }
+  .lp-note { margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: 12px; font-weight: 500; color: rgba(6,78,59,.55); }
+  .lp-note span { display: flex; align-items: center; gap: 6px; } .lp-note svg { width: 14px; height: 14px; color: #059669; }
+  .lp-note b { width: 4px; height: 4px; border-radius: 50%; background: #a7f3d0; }
+  #lp-err { margin-top: 16px; color: var(--err); font-size: 13px; }
+  .lp-info { max-width: 896px; margin: 72px auto 0; display: grid; gap: 28px; }
+  .lp-info section { scroll-margin-top: 24px; }
+  .lp-info h2 { font: 700 26px var(--serif); color: #022c22; margin: 0 0 8px; }
+  .lp-info p { margin: 0; color: rgba(6,78,59,.7); max-width: 720px; }
+  .lp-foot { margin-top: auto; padding: 48px 24px; border-top: 1px solid #d1fae5; font-size: 12px; color: rgba(6,78,59,.45); text-align: center; }
+  @keyframes lpfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 720px) { .gf-usd input { width: 76px; } .gf-now { max-width: 92px; text-align: right; } .gf-cat { gap: 4px 8px; flex-wrap: wrap; } .gf-cat > span:first-child { flex: 1 1 130px; } .gf-usd { margin-left: auto; } .lp-nav a { display: none; } .cta { grid-template-columns: 1fr; } .glass { padding: 20px; border-radius: 32px; } .lp-info { margin-top: 48px; } }
+  /* ---- app ---- */
   .app { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100vh; }
   aside { background: var(--panel); border-right: 1px solid var(--line); padding: 22px 20px; overflow-y: auto; }
-  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; height: 100vh; }
-  h1 { font: 700 24px Georgia, serif; margin: 0 0 2px; }
+  main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; height: 100vh; }
+  h1 { font: 700 24px var(--serif); margin: 0 0 2px; }
   .tag { color: var(--muted); margin: 0 0 14px; }
   aside h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
   aside p, aside li { font-size: 14px; margin: 4px 0; }
@@ -47,12 +99,14 @@
   .card pre { margin: 0; padding: 8px 10px; border-top: 1px solid var(--line); overflow: auto; font-size: 12px; max-height: 260px; }
   .card .err { color: var(--err); }
   .scroll { overflow-x: auto; padding: 0 10px; }
-  #questions { border-top: 1px solid var(--line); background: var(--warn-bg); padding: 12px 24px; max-height: 38vh; overflow-y: auto; display: none; }
-  #questions h3 { margin: 0 0 6px; font-size: 14px; }
+  #questions { border-top: 1px solid var(--line); background: var(--warn-bg); padding: 10px 24px; display: none; }
+  .phead { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); text-align: left; }
+  .chev { font-weight: 600; color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .pbody { max-height: 42vh; overflow-y: auto; margin-top: 8px; }
+  .pbody[hidden] { display: none; }
   .q { background: #fff; border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13.5px; }
   .q label { display: block; padding: 2px 0; cursor: pointer; }
-  #actions { border-top: 1px solid var(--line); background: #eef5f0; padding: 12px 24px; max-height: 40vh; overflow-y: auto; display: none; }
-  #actions h3 { margin: 0 0 6px; font-size: 14px; }
+  #actions { border-top: 1px solid var(--line); background: #eef5f0; padding: 10px 24px; display: none; }
   .act { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 13.5px; }
   .act pre { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 12.5px/1.45 ui-monospace, Menlo, monospace; margin: 6px 0; }
   .pill { font-size: 11.5px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
@@ -64,30 +118,124 @@
   form#form { display: flex; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--panel); }
   #q { flex: 1; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   @media (max-width: 800px) { .app { grid-template-columns: 1fr; height: auto; } aside { border-right: 0; border-bottom: 1px solid var(--line); } main { height: 90vh; } }
+  [hidden] { display: none !important; }
+  /* ---- goals form (landing step + edit modal) ---- */
+  .gf h2 { font: 700 26px var(--serif); color: #022c22; margin: 0 0 4px; text-align: left; }
+  .gf .lede { margin: 0 0 18px; color: rgba(6,78,59,.6); font-size: 14px; text-align: left; }
+  .gf-row { background: #fff; border: 1px solid #d1fae5; border-radius: 20px; padding: 14px 18px; margin-bottom: 10px; text-align: left; }
+  .gf-top { display: flex; align-items: center; gap: 10px; }
+  .gf-top b { font-size: 16px; color: #064e3b; } .gf-sub { flex: 1; font-size: 12px; color: rgba(6,78,59,.5); }
+  .gf-num { display: flex; align-items: center; gap: 4px; font-weight: 600; color: #064e3b; }
+  .gf-num input { width: 62px; padding: 6px 8px; border: 1px solid #a7f3d0; border-radius: 10px; font: 600 15px var(--sans); text-align: right; color: #064e3b; }
+  .gf-row input[type=range] { width: 100%; accent-color: #059669; margin: 10px 0 2px; }
+  .gf-hint { font-size: 12px; color: rgba(6,78,59,.55); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .gf-data { font-size: 12.5px; color: rgba(6,78,59,.65); margin: 4px 0 14px; text-align: left; }
+  .gf-cats { background: #fff; border: 1px solid #d1fae5; border-radius: 20px; padding: 12px 18px; margin: 4px 0 14px; text-align: left; }
+  .gf-cats summary { cursor: pointer; font-weight: 600; color: #064e3b; } .gf-cats summary span { font-weight: 400; font-size: 12px; color: rgba(6,78,59,.5); }
+  .gf-cat { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #ecfdf5; margin-top: 6px; }
+  .gf-cat:first-of-type { margin-top: 10px; } .gf-cat > span:first-child { flex: 1; font-weight: 500; color: #064e3b; }
+  .gf-now { font-size: 12px; color: rgba(6,78,59,.55); } .gf-usd { display: flex; align-items: center; gap: 4px; color: #064e3b; font-weight: 600; }
+  .gf-usd input { width: 96px; padding: 6px 10px; border: 1px solid #a7f3d0; border-radius: 10px; font: 500 14px var(--sans); text-align: right; color: #064e3b; }
+  .rem { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 4px; font-size: 13.5px; cursor: pointer; } .rem input { accent-color: #059669; margin-top: 4px; }
+  .gf-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .gf-btns .skip { margin-left: auto; background: none; border: 0; color: rgba(6,78,59,.55); text-decoration: underline; font: 500 13px var(--sans); cursor: pointer; }
+  .gf-err { color: var(--err); font-size: 13px; margin-top: 8px; text-align: left; }
+  #goals-modal { position: fixed; inset: 0; background: rgba(2,44,34,.35); backdrop-filter: blur(3px); display: none; place-items: center; z-index: 20; padding: 16px; }
+  #goals-modal.open { display: grid; }
+  #goals-modal .glass { background: #fff; max-height: 92vh; overflow-y: auto; width: 100%; }
+  #alerts { display: none; border-bottom: 1px solid #d1fae5; background: #fff; padding: 10px 24px; }
+  #alerts .pbody { max-height: 30vh; }
+  #alerts .phead { font-family: var(--serif); font-size: 16px; color: #022c22; }
+  .al { border: 1px solid; border-left-width: 5px; border-radius: 14px; padding: 8px 14px; margin: 6px 0; font-size: 13.5px; }
+  .al b { display: block; } .al span { color: rgba(31,38,34,.8); }
+  .al.over { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; }
+  .al.warning { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
+  .al.info { background: #f0fdf9; border-color: #a7f3d0; border-left-color: #059669; }
+  /* ---- app restyle to match landing ---- */
+  aside { background: #fff; border-right: 1px solid #d1fae5; }
+  header.top { background: rgba(255,255,255,.7); border-bottom-color: #d1fae5; font-weight: 600; color: #022c22; }
+  .primary, #send { border-radius: 999px; padding: 10px 20px; font-weight: 600; background: #064e3b; }
+  .primary:hover:not(:disabled), #send:hover:not(:disabled) { background: #022c22; }
+  .ghost { border-radius: 999px; border-color: #a7f3d0; color: #047857; }
+  .ghost:hover { background: #ecfdf5; }
+  .ex { border-radius: 14px; border-color: #d1fae5; transition: all .3s; } .ex:hover { background: #f0fdf9; border-color: #10b981; }
+  .box { border-radius: 20px; border-color: #d1fae5; }
+  .bot { border-radius: 20px; border-color: #d1fae5; box-shadow: 0 10px 25px -12px rgba(6,78,59,.12); }
+  .you { border-radius: 20px 20px 6px 20px; background: #064e3b; }
+  #questions { background: #ecfdf5; border-top: 1px solid #d1fae5; padding: 14px 24px; }
+  #questions .phead { color: #022c22; font-family: var(--serif); font-size: 16px; }
+  #questions .chev { background: #fff; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 12px; color: #047857; }
+  .q { border: 1px solid #a7f3d0; border-radius: 18px; padding: 14px 18px; background: rgba(255,255,255,.85); box-shadow: 0 4px 12px -6px rgba(6,78,59,.1); }
+  .q[data-kind="cat"] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 16px; border-radius: 14px; margin: 6px 0; }
+  .q[data-kind="cat"] > div { flex: 1 1 320px; font-weight: 500; }
+  .q select { font: 500 14px var(--sans); padding: 6px 12px; border: 1px solid #a7f3d0; border-radius: 999px; background: #fff; color: #064e3b; min-width: 190px; }
+  .q label { padding: 6px 10px; border-radius: 10px; transition: background .2s; } .q label:hover { background: #ecfdf5; }
+  .q input[type=radio] { accent-color: #059669; margin-right: 6px; }
+  #actions { background: #f0fdf9; border-top-color: #d1fae5; }
+  .act { border-radius: 18px; border-color: #a7f3d0; }
+  form#form { background: rgba(255,255,255,.8); border-top-color: #d1fae5; }
+  #q { border-radius: 999px; border-color: #a7f3d0; padding: 12px 20px; } #q:focus { outline: 2px solid #10b981; outline-offset: 1px; }
+  .guard, .warn { border-radius: 14px; }
 </style>
 </head>
 <body>
+<div id="landing">
+  <div class="lp-wrap">
+    <header class="lp-head">
+      <div class="lp-logo"><div class="lp-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>Leakroom</div>
+      <nav class="lp-nav">
+        <a href="#how">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a>
+        <span id="lp-signin-slot"><button class="lp-signin" type="button" disabled title="Sign-in comes from the hosting. You are not signed in.">Sign In</button></span>
+      </nav>
+    </header>
+    <div class="lp-hero">
+      <div class="lp-badge"><i></i>Built for new grads</div>
+      <h1>Find the leaks <br><span>in your first paycheck.</span></h1>
+      <p>Upload your checking account statements and credit card transactions. Leakroom finds subscriptions you forgot about, spending patterns you missed, and opportunities to save money as a new grad.</p>
+      <div class="glass">
+        <div id="lp-resume" class="gf" hidden></div>
+        <div id="lp-goals" hidden><div id="lp-goals-body" class="gf"></div></div>
+        <div class="cta" id="lp-cta">
+          <label class="drop" id="lp-drop">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div>
+            <h3>Drop CSV Files</h3><small>Drag bank or card exports here</small>
+            <input type="file" id="lp-files" multiple accept=".csv,text/csv" aria-label="Choose CSV files">
+          </label>
+          <button type="button" class="sample" id="lp-demo">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></div>
+            <h3>Use Sample Data</h3><small>Explore demo insights first</small>
+          </button>
+        </div>
+        <div id="lp-err"></div>
+        <div class="lp-note" id="lp-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Read-only SQL on your data</span><b></b>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg><span id="lp-memory">Held in memory, never saved</span></span>
+        </div>
+      </div>
+      <div class="lp-info" style="text-align:left">
+        <section id="how"><h2>How it works</h2><p>Upload a checking and a credit card export. Python cleans them, matches card payments so nothing is counted twice, and loads them into a private in-memory database. You ask questions; the AI picks which query to run and explains the result. All the arithmetic is done by Python and SQL, and every answer shows the exact queries it ran.</p></section>
+        <section id="security"><h2>Security</h2><p>Your files are read in memory for your session. Nothing is written to disk unless you are signed in and choose to remember your data; then a compressed, encrypted copy is saved under your account and you can delete it any time. The database is read-only and locked down, and each session is isolated. Only upload your own data, or try the sample data first.</p></section>
+        <section id="faq"><h2>FAQ</h2><p><b>Which banks work?</b> Bank of America checking and Capital One card layouts today. <b>Does it give investment advice?</b> No. It computes how much surplus you could invest and stops there.</p></section>
+      </div>
+    </div>
+  </div>
+  <footer class="lp-foot">Leakroom is a student project for Columbia IEOR 4570, Agentic AI for Data Science. The demo uses synthetic data.</footer>
+</div>
+
 <div class="app">
 <aside>
   <h1>Leakroom</h1>
-  <p class="tag">Find the leaks in your first-paycheck budget.</p>
 
-  <h2>1. Add your data</h2>
-  <div class="box">
-    <input type="file" id="files" multiple accept=".csv,text/csv">
-    <div class="row">
-      <button class="primary" id="upload">Upload CSVs</button>
-      <button class="ghost" id="demo">Use sample data</button>
-    </div>
-    <p style="color:var(--muted);font-size:12.5px;margin-top:8px">Checking and credit card exports. Bank of America checking and Capital One card layouts are supported today. Files are read in memory for this session and never saved. Only upload your own data; <b>use sample data to try it</b>.</p>
+  <h2>Add more data <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></h2>
+  <p style="color:var(--muted)">Another card, Venmo or Amazon gives me more context.</p>
+  <div class="row">
+    <label class="primary" id="upload" style="cursor:pointer">Add files<input type="file" id="files" multiple accept=".csv,text/csv" hidden></label>
+    <button class="ghost" id="editgoals" type="button">Edit goals</button>
   </div>
   <div id="statusbox"></div>
+  <div id="account"></div>
 
-  <h2>2. Tell it about you</h2>
-  <p>In your first message, be as descriptive as you can: your job and pay schedule, rent and roommates, which cards you uploaded, and what you want to fix. It then asks fewer questions.</p>
-  <p>The more you upload (other cards, Venmo, Amazon), the more accurate the answers. Anything not uploaded is unknown to it, and it will say so.</p>
-
-  <h2>3. Ask</h2>
+  <h2>Try asking</h2>
   <button class="ex">What subscriptions am I paying for, and did any go up in price?</button>
   <button class="ex">Where does my money go each month?</button>
   <button class="ex">How much surplus do I have to invest each month?</button>
@@ -95,12 +243,11 @@
   <button class="ex">Show me a chart of my spending by category.</button>
   <button class="ex">Draft an email to cancel Headspace.</button>
 
-  <h2>How it stays honest</h2>
-  <p>Python and SQL do all the counting and pattern finding. The AI only decides which tool to run and explains the result. Open <b>“What it ran”</b> under any answer to see the exact queries. It does not give investment advice.</p>
 </aside>
 
 <main>
   <header class="top"><span>Leakroom chat</span><button class="ghost" id="clear">New chat</button></header>
+  <div id="alerts"></div>
   <div id="chat"></div>
   <div id="questions"></div>
   <div id="actions"></div>
@@ -110,6 +257,8 @@
   </form>
 </main>
 </div>
+
+<div id="goals-modal"><div class="glass gf" id="goals-modal-body"></div></div>
 
 <script>
 let sessionId = null, busy = false;
@@ -176,23 +325,48 @@ function addBot(html) {
 }
 
 function greet() {
-  addBot(`<div class="bot"><p><b>Hi, I'm Leakroom.</b> Add your checking and credit card CSVs on the left (or press <b>Use sample data</b>), then tell me about your situation.</p>
-  <p>Be as descriptive as you can in your first message: your job and pay schedule, rent and roommates, which accounts and cards you uploaded, and what you want to fix. The more you tell me and upload, the fewer questions I ask and the more accurate the numbers.</p></div>`);
+  addBot(`<div class="bot"><p><b>Hi, I'm Leakroom.</b> Your data is loaded. Tell me about your situation, or pick a question on the left.</p>
+  <p>Be as descriptive as you can in your first message: your job and pay schedule, rent and roommates, which accounts and cards you uploaded, and what you want to fix. The more you tell me, the fewer questions I ask.</p></div>`);
 }
 
+let lastStatus = null;
+const fmtRange = v => Array.isArray(v[0]) ? v.map(([x, y]) => `${x} to ${y}`).join(", ") : `${v[0]} to ${v[1]}`;
 function renderStatus(s) {
+  lastStatus = s;
   const box = $("statusbox");
-  if (!s || !s.loaded) { box.innerHTML = ""; $("questions").style.display = "none"; return; }
+  if (!s || !s.loaded) { box.innerHTML = ""; $("questions").style.display = "none"; $("alerts").style.display = "none"; return; }
   const files = s.files.map(f => `<li>${esc(f.file)}: ${f.rows} rows (${f.layout.replace("_", " ")})</li>`).join("");
-  const cov = Object.entries(s.coverage).map(([a, [x, y]]) => `${a}: ${x} to ${y}`).join("<br>");
+  const cov = Object.entries(s.coverage).map(([a, v]) => `${a}: ${fmtRange(v)}`).join("<br>");
   box.innerHTML = `<h2>Loaded${s.sample ? " (sample data)" : ""}</h2><div class="box"><ul>${files}</ul><div style="color:var(--muted)">${cov}</div>
     <div style="margin-top:4px">Fully covered months: ${s.complete_months.length ? s.complete_months.join(", ") : "none"}</div></div>
     ${s.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("")}`;
+  renderAlerts(s.alerts || []);
   renderQuestions(s);
   renderActions(s.actions || []);
+  renderAccount(s);
 }
 
-const money = v => "$" + Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const money = v => "$" + Number(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// A collapsible bar: a one-line header that always shows, and a body that opens on click.
+const panelOpen = { questions: false, actions: true, alerts: true };
+function panel(el, key, head, body) {
+  const label = () => (panelOpen[key] ? "Hide ▴" : "Show ▾");
+  el.innerHTML = `<button class="phead" aria-expanded="${panelOpen[key]}"><span>${head}</span><span class="chev">${label()}</span></button><div class="pbody"${panelOpen[key] ? "" : " hidden"}>${body}</div>`;
+  el.querySelector(".phead").onclick = e => {
+    panelOpen[key] = !panelOpen[key];
+    el.querySelector(".pbody").hidden = !panelOpen[key];
+    e.currentTarget.setAttribute("aria-expanded", panelOpen[key]);
+    e.currentTarget.querySelector(".chev").textContent = label();
+    // Alerts and questions are tall. Only one stays open, or the chat has no room. Closed in place, so nothing re-renders
+    // and a half-answered question card keeps its selections.
+    const other = { alerts: "questions", questions: "alerts" }[key];
+    if (panelOpen[key] && other && panelOpen[other]) {
+      panelOpen[other] = false;
+      const o = $(other); o.querySelector(".pbody").hidden = true; o.querySelector(".chev").textContent = "Show ▾"; o.querySelector(".phead").setAttribute("aria-expanded", false);
+    }
+  };
+}
 
 function actionBody(a) {
   if (a.type === "cancel_subscription") {
@@ -207,13 +381,15 @@ function renderActions(list) {
   const el = $("actions");
   if (!list.length) { el.style.display = "none"; el.innerHTML = ""; return; }
   el.style.display = "block";
-  el.innerHTML = `<h3>Drafts waiting for you. Nothing is sent or changed until you approve.</h3>` + list.map(a => {
+  const waiting = list.filter(a => a.status === "pending").length;
+  if (waiting) panelOpen.actions = true;
+  panel(el, "actions", waiting ? `${waiting} draft${waiting === 1 ? "" : "s"} waiting for your approval. Nothing is sent or changed until you approve.` : "Drafts (all decided)", list.map(a => {
     const pending = a.status === "pending";
     const done = a.status === "approved" && a.type === "cancel_subscription"
       ? `<div class="row"><button class="ghost" data-copy="${a.id}">Copy email</button> <a href="mailto:?subject=${encodeURIComponent(a.email.subject)}&body=${encodeURIComponent(a.email.body)}">Open in my email app</a></div><small>Leakroom does not send email. Send it yourself, to the company's support address.</small>` : "";
     return `<div class="act" data-id="${a.id}"><b>${esc(a.title)}</b><span class="pill ${a.status}">${pending ? "Waiting for your approval" : a.status}</span>${actionBody(a)}
       ${pending ? `<div class="row"><button class="primary" data-d="approve">Approve</button><button class="ghost" data-d="reject">Reject</button></div>` : done}</div>`;
-  }).join("");
+  }).join(""));
   el.querySelectorAll("button[data-d]").forEach(b => b.onclick = async () => {
     const id = b.closest(".act").dataset.id;
     const res = await fetch("/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, action_id: id, decision: b.dataset.d }) });
@@ -249,41 +425,184 @@ function chartHtml(c) {
   return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}${svg}${c.footnote ? `<small>${esc(c.footnote)}</small>` : ""}</div>`;
 }
 
+function renderAlerts(list) {
+  const el = $("alerts");
+  if (!list.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  el.style.display = "block";
+  const over = list.filter(a => a.severity === "over").length;
+  panel(el, "alerts", `${list.length} alert${list.length === 1 ? "" : "s"} from your latest data${over ? ` (${over} over a limit)` : ""}`,
+    list.map(a => `<div class="al ${esc(a.severity)}"><b>${esc(a.title)}</b><span>${esc(a.detail)}</span></div>`).join(""));
+}
+
 function renderQuestions(s) {
   const el = $("questions");
-  if (!s.questions.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  const cq = s.category_questions || [], all = [...s.questions.map(q => ({ ...q, kind: "p2p" })), ...cq.map(q => ({ ...q, kind: "cat" }))];
+  if (!all.length) { el.style.display = "none"; el.innerHTML = ""; return; }
   el.style.display = "block";
-  el.innerHTML = `<h3>${s.questions.length} thing${s.questions.length === 1 ? "" : "s"} I can't tell from the CSV. Your answers change the numbers.</h3>` +
-    s.questions.map((qq, i) => `<div class="q" data-payee="${esc(qq.payee)}"><div>${esc(qq.prompt)}</div>` +
-      Object.entries(qq.options).map(([k, label]) => `<label><input type="radio" name="q${i}" value="${esc(k)}"> ${esc(label)}</label>`).join("") + `</div>`).join("") +
-    `<button class="primary" id="apply">Apply my answers</button> <span style="color:var(--muted);font-size:12.5px">Unanswered ones stay out of the totals.</span>`;
+  const head = cq.length && !s.questions.length ? `What category are these? ${cq.length} merchant${cq.length === 1 ? "" : "s"} to sort. Your answers set your budget numbers.`
+    : `${all.length} thing${all.length === 1 ? "" : "s"} I can't tell from the CSV. Your answers change the numbers.`;
+  panel(el, "questions", head,
+    all.map((qq, i) => `<div class="q" data-payee="${esc(qq.payee)}" data-kind="${qq.kind}"><div>${esc(qq.prompt)}</div>` +
+      (qq.kind === "cat"
+        ? `<select aria-label="Category for ${esc(qq.payee)}"><option value="">Choose a category…</option>${Object.entries(qq.options).map(([k, label]) => `<option value="${esc(k)}">${esc(label)}</option>`).join("")}</select>`
+        : Object.entries(qq.options).map(([k, label]) => `<label><input type="radio" name="q${i}" value="${esc(k)}"> ${esc(label)}</label>`).join("")) + `</div>`).join("") +
+    `<button class="primary" id="apply">Apply my answers</button> <span style="color:var(--muted);font-size:12.5px">Unanswered ones stay as the bank's category, and I will say so.</span>`);
   $("apply").onclick = async () => {
     const answers = {};
-    el.querySelectorAll(".q").forEach(d => { const c = d.querySelector("input:checked"); if (c) answers[d.dataset.payee] = c.value; });
-    if (!Object.keys(answers).length) return;
+    el.querySelectorAll(".q").forEach(d => { const c = d.querySelector("input:checked, select"); if (c && c.value) answers[d.dataset.payee] = c.value; });
+    const n = Object.keys(answers).length; if (!n) return;
     const res = await fetch("/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, answers }) });
-    const data = await res.json(); renderStatus(data.status);
-    addBot(`<div class="status">Applied ${Object.keys(answers).length} answer(s). Totals have been recalculated; ask again to see the new numbers.</div>`);
+    const data = await res.json(); renderStatus(data.status); saveNote(data);
+    addBot(`<div class="status">Applied ${n} answer(s). Totals have been recalculated; ask again to see the new numbers.</div>`);
   };
 }
 
 async function loadData(promise) {
-  $("upload").disabled = $("demo").disabled = true;
+  $("upload").style.opacity = .5;
   try {
     const res = await promise; const data = await res.json();
     if (data.session_id) sessionId = data.session_id;
     if (!res.ok) { addBot(`<div class="bot"><p style="color:var(--err)">${esc(data.error)}</p>${data.detail ? `<small>${esc(data.detail)}</small>` : ""}</div>`); }
-    else { renderStatus(data.status); addBot(`<div class="status">Data loaded. Tell me about your situation, or ask a question.</div>`); }
-  } catch (e) { addBot(`<div class="status">Request failed: ${esc(e.message)}</div>`); }
-  $("upload").disabled = $("demo").disabled = false;
+    else {
+      const first = !document.body.classList.contains("landed"); renderStatus(data.status); saveNote(data);
+      if (data.added) addBot(`<div class="status">Added ${data.added.new} new transaction${data.added.new === 1 ? "" : "s"}${data.added.duplicates ? `, skipped ${data.added.duplicates} you already had` : ""}. Ask again to see the updated numbers.</div>`);
+      if (first) showLandingGoals(data.status);
+    }
+    if (!res.ok) $("lp-err").textContent = data.error || "Could not read those files.";
+  } catch (e) { addBot(`<div class="status">Request failed: ${esc(e.message)}</div>`); $("lp-err").textContent = "Request failed: " + e.message; }
+  $("upload").style.opacity = 1; $("lp-cta").classList.remove("busy");
 }
 
-$("upload").onclick = () => {
-  const f = $("files").files; if (!f.length) { alert("Choose one or more CSV files first."); return; }
-  const fd = new FormData(); for (const x of f) fd.append("files", x); if (sessionId) fd.append("session_id", sessionId);
-  loadData(fetch("/upload", { method: "POST", body: fd }));
+// ---- Budget goals: three percentages that always add to 100 ----
+const GOAL_ROWS = [["needs", "Needs", "rent, bills, loans, groceries, transport"], ["wants", "Wants", "dining, shopping, entertainment, travel"], ["save", "Save and invest", "what you keep"]];
+const fmt0 = n => "$" + Math.round(n).toLocaleString("en-US");
+
+function goalsForm(el, st, { title, onDone, onSkip }) {
+  const rec = st.budget_recommended, act = st.budget_actual, lim = st.limits || {};
+  const cats = [...(st.category_spend || []), ...Object.keys(lim).filter(k => !(st.category_spend || []).some(c => c.category === k)).map(k => ({ category: k, avg_monthly: null }))];
+  const v = { ...(st.budget || rec) };
+  const clamp = x => Math.max(0, Math.min(100, Math.round(Number(x) || 0)));
+  el.innerHTML = `<h2>${title}</h2><p class="lede">What share of your income do you want to go to each? Not sure? Use the recommended split, you can change it any time.</p>` +
+    GOAL_ROWS.map(([k, name, sub]) => `<div class="gf-row" data-b="${k}"><div class="gf-top"><b>${name}</b><span class="gf-sub">${sub}</span>
+      <span class="gf-num"><input type="number" min="0" max="100" step="1" aria-label="${name} percent">%</span></div>
+      <input type="range" min="0" max="100" step="1" aria-label="${name} slider"><div class="gf-hint"><span class="amt"></span><span class="now"></span></div></div>`).join("") +
+    (act ? `<div class="gf-data">Your data so far (${act.months_used.length} full month${act.months_used.length > 1 ? "s" : ""}): needs ${act.needs.pct}%, wants ${act.wants.pct}%, saving ${act.save.pct}% of income.</div>` : "") +
+    (cats.length ? `<details class="gf-cats"${Object.keys(lim).length ? " open" : ""}><summary>Limits for specific categories <span>(optional, dollars per month)</span></summary>` +
+      cats.map(c => `<label class="gf-cat" data-c="${esc(c.category)}"><span>${esc(c.category)}</span><span class="gf-now">${c.avg_monthly == null ? "" : "now about " + fmt0(c.avg_monthly) + "/mo"}</span>
+        <span class="gf-usd">$<input type="number" min="1" step="1" inputmode="numeric" placeholder="no limit" value="${lim[c.category] ?? ""}" aria-label="${esc(c.category)} limit per month"></span></label>`).join("") + `</details>` : "") +
+    `<div class="gf-btns"><button class="primary" type="button" data-a="rec">Use recommended (${rec.needs}/${rec.wants}/${rec.save})</button>
+      <button class="ghost" type="button" data-a="save">Save my numbers</button>${onSkip ? `<button class="skip" type="button" data-a="skip">Skip for now</button>` : ""}</div>
+    <div class="gf-err"></div><p class="gf-data" style="margin-top:12px">Recommended is the common 50/30/20 rule of thumb. It is a starting point, not advice.</p>`;
+  const paint = () => GOAL_ROWS.forEach(([k]) => {
+    const row = el.querySelector(`[data-b="${k}"]`);
+    row.querySelector("input[type=number]").value = v[k]; row.querySelector("input[type=range]").value = v[k];
+    row.querySelector(".amt").textContent = act ? `about ${fmt0(act.avg_monthly_income * v[k] / 100)} a month` : "";
+    row.querySelector(".now").textContent = act ? `now ${act[k].pct}%` : "";
+  });
+  const set = (k, x) => { // change one bucket, scale the other two so the total stays 100
+    v[k] = clamp(x); const [a, b] = GOAL_ROWS.map(r => r[0]).filter(n => n !== k), rest = 100 - v[k], o = v[a] + v[b];
+    v[a] = o === 0 ? Math.floor(rest / 2) : Math.round(v[a] * rest / o); v[b] = rest - v[a]; paint();
+  };
+  el.querySelectorAll(".gf-row").forEach(row => row.querySelectorAll("input").forEach(i => i.addEventListener("input", () => set(row.dataset.b, i.value))));
+  const limits = () => { const o = {}; el.querySelectorAll(".gf-cat").forEach(l => { const x = l.querySelector("input").value; if (x !== "" && Number(x) > 0) o[l.dataset.c] = Number(x); }); return o; };
+  const post = async body => {
+    const send = cats.length ? { ...body, limits: limits() } : body;   // an empty object clears limits the user removed
+    const res = await fetch("/goals", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, ...send }) });
+    const data = await res.json();
+    if (!res.ok) { el.querySelector(".gf-err").textContent = data.error; return; }
+    renderStatus(data.status); saveNote(data); const g = data.status.budget;
+    const nl = Object.keys(data.status.limits || {}).length;
+    onDone(`Goals saved: needs ${g.needs}%, wants ${g.wants}%, saving ${g.save}% of income${nl ? `, plus ${nl} category limit${nl === 1 ? "" : "s"}` : ""}. Ask me how you are tracking.`);
+  };
+  el.querySelector('[data-a="rec"]').onclick = () => post({ recommended: true });
+  el.querySelector('[data-a="save"]').onclick = () => post({ needs: v.needs, wants: v.wants, save: v.save });
+  if (onSkip) el.querySelector('[data-a="skip"]').onclick = onSkip;
+  paint();
+}
+
+function enterApp(msg) { document.body.classList.add("landed"); panelOpen.questions = !(lastStatus && (lastStatus.alerts || []).length); panelOpen.alerts = !panelOpen.questions; if (lastStatus) { renderAlerts(lastStatus.alerts || []); renderQuestions(lastStatus); } if (msg) addBot(`<div class="status">${esc(msg)}</div>`); }
+function showLandingGoals(st) {
+  ["lp-cta", "lp-note", "lp-err", "lp-resume"].forEach(i => $(i).hidden = true); $("lp-goals").hidden = false; $("lp-goals").scrollIntoView({ behavior: "smooth", block: "center" });
+  goalsForm($("lp-goals-body"), st, { title: "Set your budget goals", onDone: enterApp, onSkip: () => enterApp() });
+}
+function resetLanding() { ["lp-cta", "lp-note", "lp-err"].forEach(i => $(i).hidden = false); $("lp-goals").hidden = true; renderResume(); }
+$("editgoals").onclick = () => {
+  if (!lastStatus || !lastStatus.loaded) return;
+  const close = () => $("goals-modal").classList.remove("open");
+  goalsForm($("goals-modal-body"), lastStatus, { title: "Edit your goals", onDone: msg => { close(); enterApp(msg); } });
+  $("goals-modal-body").insertAdjacentHTML("beforeend", `<div class="gf-btns" style="margin-top:8px"><button class="skip" style="margin-left:0" type="button" id="gclose">Cancel</button></div>`);
+  $("gclose").onclick = close; $("goals-modal").onclick = e => { if (e.target.id === "goals-modal") close(); };
+  $("goals-modal").classList.add("open");
 };
-$("demo").onclick = () => loadData(fetch("/demo" + (sessionId ? "?session_id=" + sessionId : ""), { method: "POST" }));
+
+// ---- Sign-in and saved data (only offered when the server is set up to save) ----
+let me = { user: null, persistence: false, saved: null };
+const saveNote = d => { if (d && d.save_error) addBot(`<div class="status">${esc(d.save_error)}</div>`); };
+async function loadMe() { try { me = await (await fetch("/me")).json(); } catch (e) { /* stay signed out */ } paintMe(); }
+function paintMe() {
+  $("lp-signin-slot").innerHTML = me.user ? `<span class="lp-signin" style="opacity:1" title="Signed in">${esc(me.user)}</span>`
+    : `<button class="lp-signin" type="button" disabled title="Sign-in comes from the hosting. You are not signed in.">Sign In</button>`;
+  $("lp-memory").textContent = me.user && me.persistence ? "Held in memory unless you choose to save it" : "Held in memory, never saved";
+  renderResume(); if (lastStatus) renderAccount(lastStatus);
+}
+async function forgetSaved() {
+  if (!confirm("Delete your saved data from this app for good? Your current session keeps working.")) return;
+  const res = await fetch("/forget" + (sessionId ? "?session_id=" + sessionId : ""), { method: "POST" });
+  if (res.ok) { const d = await res.json(); if (d.status && d.status.loaded) renderStatus(d.status); await loadMe(); }
+}
+function renderResume() {
+  const el = $("lp-resume"), sv = me.saved;
+  if (!sv || document.body.classList.contains("landed") || !$("lp-goals").hidden) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = sv.unreadable
+    ? `<h2>Saved data found</h2><p class="lede">It can't be opened (the server's key changed). You can delete it and start fresh.</p><div class="gf-btns"><button class="ghost" id="lp-forget" type="button">Delete saved data</button></div>`
+    : `<h2>Welcome back</h2><p class="lede">You have ${sv.transactions.toLocaleString()} saved transactions (${Object.entries(sv.coverage).map(([a, [x, y]]) => `${a} ${x} to ${y}`).join("; ")}), ${sv.has_goals ? "your goals" : "no goals yet"}${sv.answers ? `, ${sv.answers} answer${sv.answers === 1 ? "" : "s"}` : ""}.
+       Pick up where you left off and add new exports to it, or start something new below.</p>
+       <div class="gf-btns"><button class="primary" id="lp-resume-btn" type="button">Continue where I left off</button><button class="skip" id="lp-forget" type="button">Delete saved data</button></div><div class="gf-err" id="lp-resume-err"></div>
+       <div class="gf-data" style="margin:14px 0 0">Starting something new below does not change what you saved.</div>`;
+  $("lp-forget").onclick = forgetSaved;
+  const go = $("lp-resume-btn"); if (!go) return;
+  go.onclick = async () => {
+    const res = await fetch("/resume" + (sessionId ? "?session_id=" + sessionId : ""), { method: "POST" }), data = await res.json();
+    if (!res.ok) { $("lp-resume-err").textContent = data.error; return; }
+    sessionId = data.session_id; renderStatus(data.status);
+    if (data.status.budget) enterApp("Welcome back. Your saved data, goals and answers are loaded."); else showLandingGoals(data.status);
+  };
+}
+function renderAccount(s) {
+  const el = $("account");
+  if (!(me.user && me.persistence) || !s || !s.loaded) { el.innerHTML = ""; return; }
+  el.innerHTML = `<h2>Your account</h2><div class="box"><div style="font-size:12.5px;color:var(--muted);word-break:break-all">${esc(me.user)}</div>
+    <label class="rem"><input type="checkbox" id="remember" ${s.remember ? "checked" : ""} ${s.sample ? "disabled" : ""}><span>Remember my data, goals and answers for next time</span></label>
+    <div class="gf-err" id="rem-msg"></div>
+    <div style="font-size:12px;color:var(--muted)">${s.sample ? "Sample data is never saved." : me.encrypted ? "Saved encrypted. Delete it any time." : "Saved on the server. Delete it any time."}</div>
+    <button class="ghost" id="forget" type="button" style="margin-top:8px">Delete saved data</button></div>`;
+  $("forget").onclick = forgetSaved;
+  $("remember").onchange = async e => {
+    const want = e.target.checked;
+    const res = await fetch("/remember", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId, remember: want }) });
+    const d = await res.json();
+    if (!res.ok) { e.target.checked = !want; $("rem-msg").textContent = d.error; return; }
+    renderStatus(d.status); await loadMe();
+  };
+}
+
+// Landing page: same upload and sample-data calls as the sidebar.
+$("lp-files").onchange = e => {
+  const f = e.target.files; if (!f.length) return;
+  $("lp-err").textContent = ""; $("lp-cta").classList.add("busy");
+  const fd = new FormData(); for (const x of f) fd.append("files", x); if (sessionId) fd.append("session_id", sessionId);
+  loadData(fetch("/upload", { method: "POST", body: fd })); e.target.value = "";
+};
+$("lp-demo").onclick = () => { $("lp-err").textContent = ""; $("lp-cta").classList.add("busy"); loadData(fetch("/demo" + (sessionId ? "?session_id=" + sessionId : ""), { method: "POST" })); };
+["dragenter", "dragover"].forEach(t => $("lp-drop").addEventListener(t, () => $("lp-drop").classList.add("over")));
+["dragleave", "drop"].forEach(t => $("lp-drop").addEventListener(t, () => $("lp-drop").classList.remove("over")));
+
+$("files").onchange = e => {
+  const f = e.target.files; if (!f.length) return;
+  const fd = new FormData(); for (const x of f) fd.append("files", x); if (sessionId) fd.append("session_id", sessionId);
+  loadData(fetch("/upload", { method: "POST", body: fd })); e.target.value = "";
+};
 
 async function ask(text) {
   if (busy || !text.trim()) return;
@@ -302,8 +621,9 @@ $("form").addEventListener("submit", e => { e.preventDefault(); ask(q.value); })
 document.querySelectorAll(".ex").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
 $("clear").onclick = async () => {
   if (sessionId) await fetch("/clear?session_id=" + sessionId, { method: "POST" });
-  sessionId = null; chat.innerHTML = ""; renderStatus(null); greet();
+  sessionId = null; chat.innerHTML = ""; renderStatus(null); greet(); document.body.classList.remove("landed"); resetLanding();
 };
+loadMe();
 greet();
 </script>
 </body>

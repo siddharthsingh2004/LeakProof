@@ -102,7 +102,7 @@ def find_recurring(con, min_occurrences: int = 2) -> dict:
             "amount_pattern": pattern,
             "latest_amount": round(latest, 2),
             "typical_amount": round(statistics.median(amts), 2),
-            "price_change": change,
+            "price_change": ({**change, "increase": round(change["to"] - change["from"], 2)} if change else change),
             "monthly_cost": round(latest * CADENCES[cad][3], 2),
             "annual_cost": round(latest * CADENCES[cad][3] * 12, 2),
             "same_day_repeats": sum(len(v) - 1 for v in per_day.values()),

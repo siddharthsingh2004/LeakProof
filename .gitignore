@@ -18,3 +18,5 @@ private/
 
 # Claude-drafted fact sheet; README.md and DESIGN.md must be written by hand
 README_NOTES.md
+.playwright-mcp/
+.leakroom_store/
